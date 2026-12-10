@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     body { background-color: #ffffff; color: #1e293b; margin: 0; padding: 0; overflow-x: hidden; }
@@ -1015,16 +1016,16 @@
         </form>
 
         <!-- Real Device Google OAuth Notice Box -->
-        <div id="direct-google-chooser-box" class="hidden border border-amber-200 rounded-md bg-amber-50/70 p-3.5 space-y-2 text-xs">
+        <div id="direct-google-chooser-box" class="hidden border border-blue-200 rounded-md bg-blue-50/70 p-3.5 space-y-2 text-xs">
           <div class="flex items-start justify-between gap-2">
-            <div class="font-bold text-amber-900 flex items-center gap-1.5">
+            <div class="font-bold text-gray-900 flex items-center gap-1.5">
               <i class="fa-brands fa-google text-[#4285F4]"></i>
-              <span data-i18n="googleOAuthRequiredTitle">Yêu cầu xác thực Google OAuth chính thức trên thiết bị</span>
+              <span data-i18n="googleOAuthRequiredTitle">Kết nối Google Client ID của trang web (Chỉ cài 1 lần)</span>
             </div>
             <button type="button" id="btn-close-google-chooser" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
           </div>
-          <p class="text-[11px] text-amber-800 leading-relaxed" data-i18n="googleOAuthRequiredDesc">
-            Hệ thống không cho phép nhập tay Gmail để tránh giả mạo. Vui lòng mở mục "Cấu hình Google OAuth chính thức (Firebase)" bên dưới và dán firebaseConfig để bật cửa sổ xác nhận tài khoản Google thật trên máy.
+          <p class="text-[11px] text-gray-600 leading-relaxed" data-i18n="googleOAuthRequiredDesc">
+            Dán Google OAuth Client ID (dạng ...apps.googleusercontent.com) từ Google Cloud Console vào ô bên dưới để kích hoạt cửa sổ chọn tài khoản Google trên máy giống Duolingo cho mọi khách truy cập.
           </p>
         </div>
 
@@ -1093,15 +1094,16 @@
         </form>
       </div>
 
-      <!-- Collapsible Firebase Google OAuth Config (for live domain popup) -->
+      <!-- Collapsible Google Client ID / Firebase Config (Owner 1-time setup) -->
       <details id="firebase-config-details" class="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-500">
         <summary class="cursor-pointer font-medium text-gray-500 hover:text-[#0066cc] select-none">
-          <i class="fa-solid fa-gear mr-1"></i><span data-i18n="firebaseRealHeading">Cấu hình Google OAuth chính thức (Firebase)</span>
+          <i class="fa-solid fa-key mr-1"></i><span data-i18n="firebaseRealHeading">Cài đặt Google Client ID cho chủ web (1 lần duy nhất)</span>
         </summary>
         <div class="pt-2 space-y-2">
-          <textarea id="firebase-config-textarea" rows="3" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}' class="w-full border border-[#e5e8ec] rounded p-2 font-mono text-[11px] bg-white focus:outline-none focus:border-[#0066cc]"></textarea>
-          <button type="button" id="btn-save-firebase-and-login" class="w-full py-1.5 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded cursor-pointer">
-            <span data-i18n="btnSaveConfigGoogle">Lưu cấu hình & Mở Google Sign-In</span>
+          <input id="google-client-id-input" type="text" placeholder="Dán Google Client ID: 123456789-xxxx.apps.googleusercontent.com" class="w-full border border-[#e5e8ec] rounded px-2.5 py-2 font-mono text-[11px] bg-white focus:outline-none focus:border-[#0066cc]" />
+          <textarea id="firebase-config-textarea" rows="2" placeholder='Hoặc dán JSON firebaseConfig: {"apiKey": "...", "authDomain": "...", "projectId": "..."}' class="w-full border border-[#e5e8ec] rounded p-2 font-mono text-[11px] bg-white focus:outline-none focus:border-[#0066cc]"></textarea>
+          <button type="button" id="btn-save-firebase-and-login" class="w-full py-1.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded cursor-pointer">
+            <span data-i18n="btnSaveConfigGoogle">Lưu & Mở cửa sổ chọn tài khoản Google</span>
           </button>
         </div>
       </details>
@@ -1226,6 +1228,9 @@
       const SUPER_ADMIN_EMAILS = ['zedbvlienminh@gmail.com', 'aisijsvxuxwksobx@proton.me'];
       const STORAGE_KEY = 'bahaiinvest_workspace_v5';
       const FIREBASE_CFG_KEY = 'bahaiinvest_firebase_cfg_v1';
+      const GOOGLE_CLIENT_ID_KEY = 'bahaiinvest_google_client_id_v1';
+      // Chủ trang web có thể dán trực tiếp Google OAuth Client ID vào chuỗi dưới đây để mọi người dùng luôn mà không cần cài đặt thêm:
+      const EMBEDDED_GOOGLE_CLIENT_ID = '';
       let firebaseAuthInstance = null;
       let currentLang = 'vi';
       let currentRoute = 'indexes';
@@ -1373,8 +1378,8 @@
           loginHeading: 'Đăng nhập',
           btnLoginSubmit: 'Đăng nhập',
           forgotPassLink: 'Quên mật khẩu?',
-          googleOAuthRequiredTitle: 'Yêu cầu xác thực Google OAuth chính thức trên thiết bị',
-          googleOAuthRequiredDesc: 'Hệ thống không cho phép nhập tay Gmail để tránh giả mạo. Vui lòng mở mục "Cấu hình Google OAuth chính thức (Firebase)" bên dưới và dán firebaseConfig để bật cửa sổ xác nhận tài khoản Google thật trên máy.',
+          googleOAuthRequiredTitle: 'Kết nối Google Client ID của trang web (Chỉ cài 1 lần)',
+          googleOAuthRequiredDesc: 'Dán Google OAuth Client ID (dạng ...apps.googleusercontent.com) từ Google Cloud Console vào ô bên dưới để kích hoạt cửa sổ chọn tài khoản Google trên máy giống Duolingo cho mọi khách truy cập.',
           noAccountPrompt: 'Nếu bạn chưa có tài khoản, vui lòng nhấn',
           clickHereWord: 'tại đây',
           toRegisterWord: 'để đăng ký.',
@@ -1385,8 +1390,8 @@
           forgotHeading: 'Khôi phục mật khẩu',
           btnResetPassSubmit: 'Đặt lại mật khẩu',
           backToLoginLink: '← Quay lại đăng nhập',
-          firebaseRealHeading: 'Cấu hình Google OAuth chính thức (Firebase)',
-          btnSaveConfigGoogle: 'Lưu cấu hình & Mở Google Sign-In',
+          firebaseRealHeading: 'Cài đặt Google Client ID cho chủ web (1 lần duy nhất)',
+          btnSaveConfigGoogle: 'Lưu & Mở cửa sổ chọn tài khoản Google',
           memberGateTitle: 'Khu Vực Dành Riêng Cho Khách Hàng Đã Mua Sản Phẩm',
           btnGoToShop: 'Đi tới Cửa hàng',
           btnBuyMorePackages: 'Mua thêm gói mới',
@@ -1521,8 +1526,8 @@
           loginHeading: 'Login',
           btnLoginSubmit: 'Login',
           forgotPassLink: 'Forgot password?',
-          googleOAuthRequiredTitle: 'Official Device Google OAuth Verification Required',
-          googleOAuthRequiredDesc: 'Manual Gmail typing is disabled for security. Please expand "Official Google OAuth Config (Firebase)" below and paste your firebaseConfig to enable real Google account verification.',
+          googleOAuthRequiredTitle: 'Connect Website Google Client ID (One-time Setup)',
+          googleOAuthRequiredDesc: 'Paste your Google OAuth Client ID (...apps.googleusercontent.com) from Google Cloud Console below to enable device Google account chooser like Duolingo for all visitors.',
           noAccountPrompt: "If you don't have an account yet please click",
           clickHereWord: 'here',
           toRegisterWord: 'to register.',
@@ -1533,8 +1538,8 @@
           forgotHeading: 'Reset Password',
           btnResetPassSubmit: 'Reset Password',
           backToLoginLink: '← Back to Login',
-          firebaseRealHeading: 'Official Google OAuth Config (Firebase)',
-          btnSaveConfigGoogle: 'Save Config & Open Google Sign-In',
+          firebaseRealHeading: 'Owner Google Client ID Setup (One-time)',
+          btnSaveConfigGoogle: 'Save & Open Google Account Chooser',
           memberGateTitle: 'Exclusive Area For Customers Who Purchased Products',
           btnGoToShop: 'Go to Store',
           btnBuyMorePackages: 'Buy More Packages',
@@ -1739,15 +1744,14 @@
         if (dispTitle) dispTitle.textContent = sectionData.title || (labelMap[currentCompanyTab] + ' — BaHaiInvest®');
         if (dispBody) {
           dispBody.textContent = sectionData.body || (currentLang === 'vi'
-            ? 'Nội dung mục này đang được cập nhật bởi quản trị viên BaHaiInvest®.'
-            : 'Content for this section is being updated by BaHaiInvest® administrators.');
+            ? 'Nội dung mục này đang được cập nhật bởi Ban Quản Trị BaHaiInvest®.'
+            : 'Content for this section is being updated by BaHaiInvest® Management.');
         }
 
-        const inTitle = document.getElementById('company-input-title');
-        const inBody = document.getElementById('company-input-body');
-        if (inTitle) inTitle.value = sectionData.title || '';
-        if (inBody) inBody.value = sectionData.body || '';
-        closeAllDropdowns();
+        const inpTitle = document.getElementById('company-input-title');
+        const inpBody = document.getElementById('company-input-body');
+        if (inpTitle) inpTitle.value = sectionData.title || '';
+        if (inpBody) inpBody.value = sectionData.body || '';
       }
 
       function renderAdminTeamList() {
@@ -1755,72 +1759,150 @@
         if (!listEl) return;
         const staff = appState.adminMembers || [];
         if (staff.length === 0) {
-          listEl.innerHTML = '<div class="px-3 py-3 text-center text-gray-400 text-[11px]">' +
-            (currentLang === 'vi' ? 'Chưa thêm quản trị viên phụ nào.' : 'No additional admin members added yet.') +
+          listEl.innerHTML = '<div class="px-3 py-4 text-center text-gray-400">' +
+            (currentLang === 'vi'
+              ? 'Chưa có thành viên quản trị Cấp 1 hoặc Cấp 2 nào được thêm.'
+              : 'No Level 1 or Level 2 admin members added yet.') +
           '</div>';
           return;
         }
         listEl.innerHTML = staff.map(function (m) {
-          return '<div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 bg-white hover:bg-slate-50">' +
+          return '<div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 hover:bg-slate-50">' +
             '<div>' +
               '<div class="font-bold text-gray-900">' + escapeHtml(m.name) + '</div>' +
               '<div class="text-[11px] text-gray-500 font-mono">' + escapeHtml(m.email) + '</div>' +
             '</div>' +
             '<div class="flex items-center gap-2">' +
-              '<select data-change-admin-level="' + m.id + '" class="border border-[#e5e8ec] rounded px-2 py-1 text-[11px] bg-white">' +
-                '<option value="1"' + (Number(m.level) === 1 ? ' selected' : '') + '>Cấp 1 (Vlog)</option>' +
-                '<option value="2"' + (Number(m.level) === 2 ? ' selected' : '') + '>Cấp 2 (Shop & Vlog)</option>' +
+              '<select data-change-admin-level="' + m.id + '" class="border border-[#e5e8ec] rounded px-2 py-1 text-[11px] font-semibold bg-white text-gray-800 focus:outline-none focus:border-[#0066cc]">' +
+                '<option value="1"' + (Number(m.level) === 1 ? ' selected' : '') + '>' + (currentLang === 'vi' ? 'Cấp 1 (Vlog/Blog)' : 'Level 1 (Vlog/Blog)') + '</option>' +
+                '<option value="2"' + (Number(m.level) === 2 ? ' selected' : '') + '>' + (currentLang === 'vi' ? 'Cấp 2 (Shop & Vlog)' : 'Level 2 (Shop & Vlog)') + '</option>' +
               '</select>' +
-              '<button type="button" data-delete-admin-member="' + m.id + '" class="text-gray-400 hover:text-[#ef5350] p-1 cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>' +
+              '<button type="button" data-delete-admin-member="' + m.id + '" class="text-gray-400 hover:text-[#ef5350] p-1 cursor-pointer" title="Xóa quyền"><i class="fa-solid fa-trash-can"></i></button>' +
             '</div>' +
           '</div>';
         }).join('');
       }
 
       function renderAllViews() {
+        const taglineEl = document.getElementById('editable-tagline');
+        if (taglineEl && appState.tagline && appState.tagline[currentLang]) {
+          taglineEl.textContent = appState.tagline[currentLang];
+        }
         updateAuthUI();
         renderPortfolioTable();
-        drawMainChart();
         renderComponentsTable();
         renderShopProducts();
-        updateCartUI();
         renderBlogPosts();
         renderTestimonials();
         loadMemberForm();
-        if (currentRoute === 'company') {
+        updateCartUI();
+        if (currentRoute === 'indexes') {
+          requestAnimationFrame(drawMainChart);
+        } else if (currentRoute === 'company') {
           openCompanySection(currentCompanyTab);
         }
       }
 
-      // LANGUAGE
       function setLanguage(lang) {
-        currentLang = lang;
-        document.documentElement.lang = lang;
+        currentLang = lang === 'en' ? 'en' : 'vi';
+        document.documentElement.lang = currentLang;
+
         const btnVi = document.getElementById('lang-btn-vi');
         const btnEn = document.getElementById('lang-btn-en');
-        if (lang === 'vi') {
-          btnVi.className = 'px-2 py-0.5 rounded bg-[#0066cc] text-white transition cursor-pointer';
-          btnEn.className = 'px-2 py-0.5 rounded text-gray-600 hover:text-[#0066cc] transition cursor-pointer';
-        } else {
-          btnEn.className = 'px-2 py-0.5 rounded bg-[#0066cc] text-white transition cursor-pointer';
-          btnVi.className = 'px-2 py-0.5 rounded text-gray-600 hover:text-[#0066cc] transition cursor-pointer';
+        if (btnVi && btnEn) {
+          btnVi.className = currentLang === 'vi'
+            ? 'px-2 py-0.5 rounded bg-[#0066cc] text-white transition cursor-pointer'
+            : 'px-2 py-0.5 rounded text-gray-600 hover:text-[#0066cc] transition cursor-pointer';
+          btnEn.className = currentLang === 'en'
+            ? 'px-2 py-0.5 rounded bg-[#0066cc] text-white transition cursor-pointer'
+            : 'px-2 py-0.5 rounded text-gray-600 hover:text-[#0066cc] transition cursor-pointer';
         }
 
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           const key = el.getAttribute('data-i18n');
-          if (i18n[lang][key]) el.textContent = i18n[lang][key];
+          if (key) el.textContent = t(key);
         });
 
-        const taglineEl = document.getElementById('editable-tagline');
-        if (taglineEl) taglineEl.innerText = appState.tagline[lang] || '';
-        const loginIdInput = document.getElementById('login-identifier');
-        const loginPassInput = document.getElementById('login-password');
-        if (loginIdInput) loginIdInput.placeholder = lang === 'vi' ? 'Email hoặc Tên đăng nhập' : 'Email or Username';
-        if (loginPassInput) loginPassInput.placeholder = lang === 'vi' ? 'Mật khẩu' : 'Password';
         renderAllViews();
       }
 
+      function getSavedGoogleClientId() {
+        try {
+          return (EMBEDDED_GOOGLE_CLIENT_ID || localStorage.getItem(GOOGLE_CLIENT_ID_KEY) || '').trim();
+        } catch (err) {
+          return EMBEDDED_GOOGLE_CLIENT_ID;
+        }
+      }
+
+      function decodeJwtPayload(token) {
+        try {
+          const base64Url = token.split('.')[1];
+          const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+          const jsonPayload = decodeURIComponent(atob(base64).split('').map(function (c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+          }).join(''));
+          return JSON.parse(jsonPayload);
+        } catch (e) {
+          return null;
+        }
+      }
+
       async function executeDirectGoogleOAuth() {
+        const gClientId = getSavedGoogleClientId();
+        if (gClientId && window.google && window.google.accounts && window.google.accounts.id) {
+          try {
+            window.google.accounts.id.initialize({
+              client_id: gClientId,
+              callback: function (response) {
+                const payload = decodeJwtPayload(response && response.credential);
+                if (!payload || !payload.email) {
+                  showToast(currentLang === 'vi' ? 'Không xác thực được tài khoản Google.' : 'Could not verify Google account.');
+                  return;
+                }
+                applyGoogleUserProfile({
+                  uid: payload.sub || ('google-' + Date.now()),
+                  name: payload.name || payload.email.split('@')[0],
+                  email: payload.email.toLowerCase(),
+                  photoURL: payload.picture || buildInitialsAvatarUrl(payload.name || payload.email),
+                  provider: 'google-gsi'
+                }, true);
+                closeModal('google-auth-modal');
+                closeAllDropdowns();
+              }
+            });
+            window.google.accounts.id.prompt(function (notification) {
+              if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+                if (window.google.accounts.oauth2) {
+                  const tokenClient = window.google.accounts.oauth2.initTokenClient({
+                    client_id: gClientId,
+                    scope: 'openid email profile',
+                    callback: async function (tokenResp) {
+                      if (!tokenResp || !tokenResp.access_token) return;
+                      const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                        headers: { Authorization: 'Bearer ' + tokenResp.access_token }
+                      });
+                      const info = await res.json();
+                      if (info && info.email) {
+                        applyGoogleUserProfile({
+                          uid: info.sub || ('google-' + Date.now()),
+                          name: info.name || info.email.split('@')[0],
+                          email: info.email.toLowerCase(),
+                          photoURL: info.picture || buildInitialsAvatarUrl(info.name || info.email),
+                          provider: 'google-oauth2'
+                        }, true);
+                        closeModal('google-auth-modal');
+                        closeAllDropdowns();
+                      }
+                    }
+                  });
+                  tokenClient.requestAccessToken({ prompt: 'select_account' });
+                }
+              }
+            });
+            return;
+          } catch (err) {}
+        }
+
         const auth = firebaseAuthInstance || initFirebaseAuthIfConfigured();
         if (auth) {
           try {
@@ -1852,8 +1934,8 @@
         const detailsEl = document.getElementById('firebase-config-details');
         if (detailsEl) detailsEl.open = true;
         showToast(currentLang === 'vi'
-          ? 'Vui lòng dán cấu hình Firebase để xác nhận đúng tài khoản Google trên máy.'
-          : 'Please paste Firebase config to verify your Google account on this device.');
+          ? 'Chủ trang web cần gắn Google Client ID 1 lần để bật cửa sổ chọn tài khoản Google trên máy.'
+          : 'Site owner needs to attach a Google Client ID once to enable device Google Sign-In.');
       }
 
       function switchAuthModalView(viewName) {
@@ -1864,6 +1946,9 @@
       }
 
       function openAuthModal(defaultView) {
+        const savedClientId = getSavedGoogleClientId();
+        const clientIdInput = document.getElementById('google-client-id-input');
+        if (clientIdInput && savedClientId) clientIdInput.value = savedClientId;
         const savedCfg = getSavedFirebaseConfig();
         const ta = document.getElementById('firebase-config-textarea');
         if (ta && savedCfg) ta.value = JSON.stringify(savedCfg, null, 2);
@@ -2793,18 +2878,25 @@
         });
 
         document.getElementById('btn-save-firebase-and-login')?.addEventListener('click', function () {
-          const raw = (document.getElementById('firebase-config-textarea').value || '').trim();
+          const clientIdVal = (document.getElementById('google-client-id-input')?.value || '').trim();
+          const raw = (document.getElementById('firebase-config-textarea')?.value || '').trim();
+          if (clientIdVal) {
+            localStorage.setItem(GOOGLE_CLIENT_ID_KEY, clientIdVal);
+            document.getElementById('direct-google-chooser-box')?.classList.add('hidden');
+            executeDirectGoogleOAuth();
+            return;
+          }
           try {
             const parsed = JSON.parse(raw);
             if (!parsed.apiKey || !parsed.authDomain) {
-              showToast(currentLang === 'vi' ? 'Cấu hình thiếu apiKey hoặc authDomain.' : 'Missing apiKey or authDomain.');
+              showToast(currentLang === 'vi' ? 'Vui lòng dán Google Client ID hoặc cấu hình Firebase hợp lệ.' : 'Please paste a valid Google Client ID or Firebase config.');
               return;
             }
             localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(parsed));
             initFirebaseAuthIfConfigured();
             executeDirectGoogleOAuth();
           } catch (err) {
-            showToast(currentLang === 'vi' ? 'Định dạng JSON firebaseConfig không hợp lệ.' : 'Invalid firebaseConfig JSON.');
+            showToast(currentLang === 'vi' ? 'Vui lòng dán Google Client ID (...apps.googleusercontent.com).' : 'Please paste a valid Google Client ID.');
           }
         });
 
