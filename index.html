@@ -30,7 +30,7 @@
         <a href="#indexes" data-route="indexes" class="nav-trigger text-[24px] leading-tight font-bold text-[#0066cc] tracking-tight select-none w-fit">
           BaHaiInvest<sup class="text-[13px] font-semibold ml-0.5">®</sup>
         </a>
-        <p id="editable-tagline" contenteditable="true"
+        <p id="editable-tagline" contenteditable="false"
            title="Nhấn để chỉnh sửa khẩu hiệu / Click to edit tagline"
            class="text-[12px] text-[#0066cc] font-medium mt-0.5 cursor-text max-w-2xl">
           Dữ liệu thị trường giúp nhà đầu tư quyết định khi nào MUA, BÁN, GIỮ hoặc ĐỨNG NGOÀI
@@ -96,38 +96,30 @@
                 </div>
                 <div class="min-w-0">
                   <div id="dropdown-user-name" class="font-bold text-gray-900 truncate">Khách truy cập</div>
-                  <div id="dropdown-user-email" class="text-[11px] text-gray-500 truncate">Chưa đăng nhập Google</div>
+                  <div id="dropdown-user-email" class="text-[11px] text-gray-500 truncate">Chưa đăng nhập</div>
                   <div id="dropdown-user-tier" class="text-[10.5px] text-[#0066cc] font-medium mt-0.5">BaHaiInvest® Workspace</div>
                 </div>
               </div>
 
-              <!-- Logged-Out Google Auth Actions -->
+              <!-- Logged-Out Auth Actions -->
               <div id="auth-logged-out-actions" class="p-2.5 border-b border-gray-100 space-y-1.5">
-                <button type="button" id="btn-google-signin" class="w-full flex items-center justify-center gap-2 px-3 py-2 bg-white hover:bg-gray-50 text-gray-800 font-semibold border border-gray-300 rounded shadow-2xs transition cursor-pointer">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-                  </svg>
-                  <span data-i18n="btnGoogleAuth">Đăng nhập / Đăng ký với Google</span>
+                <button type="button" id="btn-google-signin" class="w-full flex items-center justify-center gap-2 px-3 py-2 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded shadow-2xs transition cursor-pointer">
+                  <i class="fa-solid fa-right-to-bracket"></i>
+                  <span data-i18n="btnGoogleAuth">Đăng nhập / Đăng ký</span>
                 </button>
                 <button type="button" id="btn-open-firebase-setup" class="w-full text-center text-[11px] text-[#0066cc] hover:underline py-0.5 cursor-pointer">
-                  <i class="fa-solid fa-gear mr-1"></i><span data-i18n="btnFirebaseConfig">Cấu hình Firebase Google OAuth</span>
+                  <i class="fa-brands fa-google mr-1"></i><span data-i18n="btnDirectGoogle">Đăng nhập bằng Google</span>
                 </button>
               </div>
 
               <button type="button" data-route="member" class="nav-trigger w-full text-left flex items-center gap-2 px-3.5 py-2 hover:bg-blue-50 hover:text-[#0066cc] text-gray-700 cursor-pointer">
-                <i class="fa-regular fa-id-badge text-[#0066cc] w-3.5"></i><span data-i18n="userProfile">Hồ sơ cá nhân</span>
-              </button>
-              <button type="button" data-route="member" class="nav-trigger w-full text-left flex items-center gap-2 px-3.5 py-2 hover:bg-blue-50 hover:text-[#0066cc] text-gray-700 cursor-pointer">
-                <i class="fa-solid fa-sliders text-[#0066cc] w-3.5"></i><span data-i18n="userSettings">Cài đặt tài khoản</span>
+                <i class="fa-solid fa-box-open text-[#0066cc] w-3.5"></i><span data-i18n="userMyPackages">Gói đã mua của tôi</span>
               </button>
 
               <!-- Logged-In Sign Out -->
               <div id="auth-logged-in-actions" class="hidden border-t border-gray-100 mt-1 pt-1">
                 <button type="button" id="btn-google-signout" class="w-full text-left flex items-center gap-2 px-3.5 py-2 hover:bg-red-50 text-red-600 font-medium cursor-pointer">
-                  <i class="fa-solid fa-right-from-bracket w-3.5"></i><span data-i18n="btnSignOut">Đăng xuất tài khoản Google</span>
+                  <i class="fa-solid fa-right-from-bracket w-3.5"></i><span data-i18n="btnSignOut">Đăng xuất tài khoản</span>
                 </button>
               </div>
             </div>
@@ -136,12 +128,12 @@
       </nav>
     </div>
 
-    <!-- Workspace Utility Strip -->
+    <!-- Workspace Utility Strip (Visible to Super Admins only) -->
     <div id="admin-utility-strip" class="hidden max-w-[1920px] mx-auto mt-2 pt-2 border-t border-gray-100 flex-wrap items-center justify-between gap-2 text-[11.5px]">
       <div class="flex items-center gap-2 text-gray-600">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-50 text-amber-800 font-semibold border border-amber-200">
           <i class="fa-solid fa-crown text-amber-600"></i>
-          <span data-i18n="adminWorkspaceBadge">Chế độ Quản trị viên (zedbvlienminh@gmail.com)</span>
+          <span id="admin-active-email-badge" data-i18n="adminWorkspaceBadge">Quản trị viên tối cao (Toàn quyền)</span>
         </span>
         <span data-i18n="selfEditHint" class="hidden md:inline text-gray-500">Toàn quyền chỉnh sửa & quản lý dữ liệu toàn trang.</span>
       </div>
@@ -337,7 +329,7 @@
         <div>
           <span class="inline-block px-2.5 py-0.5 rounded bg-blue-50 text-[#0066cc] font-semibold text-xs mb-1">BaHaiInvest® Store</span>
           <h1 data-i18n="shopTitle" class="text-xl font-bold text-gray-900">Cửa Hàng Gói Dịch Vụ & Sản Phẩm</h1>
-          <p data-i18n="shopSubtitle" class="text-xs text-gray-500 mt-1">Tự thêm các sản phẩm, gói tín hiệu hoặc khóa học của bạn. Khách hàng mua tại đây sẽ tự động được mở quyền đánh giá sản phẩm.</p>
+          <p data-i18n="shopSubtitle" class="text-xs text-gray-500 mt-1">Tự thêm các sản phẩm, gói tín hiệu hoặc khóa học của bạn. Khách hàng mua tại đây sẽ tự động được mở quyền xem gói và đánh giá sản phẩm.</p>
         </div>
         <button type="button" id="btn-open-add-product" class="shop-manage-control hidden px-4 py-2 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-semibold rounded cursor-pointer self-start sm:self-center">
           <i class="fa-solid fa-plus mr-1.5"></i><span data-i18n="btnAddProduct">+ Thêm sản phẩm mới</span>
@@ -388,30 +380,30 @@
         <div>
           <span class="inline-block px-2.5 py-0.5 rounded bg-blue-50 text-[#0066cc] font-semibold text-xs mb-1">BaHaiInvest® Verified Reviews</span>
           <h1 data-i18n="testTitle" class="text-xl font-bold text-gray-900">Đánh Giá Từ Khách Hàng & Sản Phẩm</h1>
-          <p data-i18n="testSubtitle" class="text-xs text-gray-500 mt-1">Gồm 2 phần độc lập: Phần 1 đánh giá cá nhân (chỉ khách hàng của tôi) và Phần 2 đánh giá sản phẩm (khách đã mua & sử dụng).</p>
+          <p data-i18n="testSubtitle" class="text-xs text-gray-500 mt-1">Gồm 2 phần độc lập: Phần 1 đánh giá về Bá Hải & Allies (chỉ khách hàng của Bá Hải & Allies) và Phần 2 đánh giá sản phẩm (khách đã mua & sử dụng).</p>
         </div>
         <button type="button" id="btn-open-manage-clients" class="admin-only-control hidden px-4 py-2 bg-[#f8fafc] hover:bg-blue-50 text-[#0066cc] border border-[#0066cc]/30 text-xs font-semibold rounded cursor-pointer self-start sm:self-center">
           <i class="fa-solid fa-user-shield mr-1.5"></i><span data-i18n="btnManageClients">Admin: Quản lý khách hàng được phép đánh giá</span>
         </button>
       </div>
 
-      <!-- PART 1: REVIEWS ABOUT ME (ONLY MY CLIENTS) -->
+      <!-- PART 1: REVIEWS ABOUT BA HAI & ALLIES (ONLY MY CLIENTS) -->
       <section class="bg-white border border-[#e5e8ec] rounded-md p-5 sm:p-6 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-gray-100 pb-4">
           <div class="space-y-1">
             <div class="flex items-center flex-wrap gap-2">
               <span class="px-2 py-0.5 rounded bg-[#0066cc] text-white text-[11px] font-bold" data-i18n="part1Badge">PHẦN 1</span>
-              <h2 data-i18n="part1Title" class="text-base sm:text-lg font-bold text-gray-900">Đánh Giá Về Tôi (Chỉ Dành Cho Khách Hàng Của Tôi)</h2>
+              <h2 data-i18n="part1Title" class="text-base sm:text-lg font-bold text-gray-900">Đánh Giá Về Bá Hải & Allies (Chỉ Dành Cho Khách Hàng Của Bá Hải & Allies)</h2>
               <span id="personal-rating-summary" class="px-2.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
                 <i class="fa-solid fa-star text-amber-400 mr-1"></i>0.0 / 5 (0)
               </span>
             </div>
             <p data-i18n="part1Desc" class="text-xs text-gray-500">
-              Chỉ khách hàng có Email hoặc Mã khách hàng nằm trong danh sách khách hàng xác thực mới được phép gửi nhận xét về tôi.
+              Chỉ khách hàng có Email hoặc Mã khách hàng nằm trong danh sách khách hàng xác thực mới được phép gửi nhận xét về Bá Hải & Allies.
             </p>
           </div>
           <button type="button" id="btn-open-personal-review" class="px-4 py-2 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-semibold rounded cursor-pointer shrink-0 self-start md:self-center">
-            <i class="fa-solid fa-pen-to-square mr-1.5"></i><span data-i18n="btnWritePersonalReview">+ Viết đánh giá về tôi</span>
+            <i class="fa-solid fa-pen-to-square mr-1.5"></i><span data-i18n="btnWritePersonalReview">+ Viết đánh giá về Bá Hải & Allies</span>
           </button>
         </div>
         <div id="personal-testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -424,7 +416,7 @@
             <div class="flex items-center flex-wrap gap-2">
               <span class="px-2 py-0.5 rounded bg-[#26a69a] text-white text-[11px] font-bold" data-i18n="part2Badge">PHẦN 2</span>
               <h2 data-i18n="part2Title" class="text-base sm:text-lg font-bold text-gray-900">Đánh Giá Về Sản Phẩm (Khách Hàng Đã Mua & Sử Dụng)</h2>
-              <span id="product-rating-summary" class="px-2.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
+              <span id="product-rating-summary" class="px-2.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">
                 <i class="fa-solid fa-star text-amber-400 mr-1"></i>0.0 / 5 (0)
               </span>
             </div>
@@ -432,14 +424,14 @@
               Khách hàng chọn sản phẩm đã mua tại Cửa hàng (xác thực qua Email người mua hoặc Mã đơn hàng) để chấm sao và chia sẻ trải nghiệm sử dụng.
             </p>
           </div>
-          <button type="button" id="btn-open-product-review" class="px-4 py-2 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-semibold rounded cursor-pointer shrink-0 self-start md:self-center">
+          <button type="button" id="btn-open-product-review" class="px-4 py-2 bg-[#26a69a] hover:bg-[#219187] text-white text-xs font-semibold rounded cursor-pointer shrink-0 self-start md:self-center">
             <i class="fa-solid fa-star-half-stroke mr-1.5"></i><span data-i18n="btnWriteProductReview">+ Đánh giá sản phẩm đã mua</span>
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#f8fafc] border border-[#e5e8ec] rounded px-3 py-2 text-xs">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-semibold text-gray-700"><i class="fa-solid fa-filter text-[#0066cc] mr-1"></i><span data-i18n="filterByProductLabel">Lọc theo sản phẩm:</span></span>
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#f8fafc] border border-[#e5e8ec] rounded p-2.5 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="font-semibold text-gray-700" data-i18n="filterByProductLabel">Lọc theo sản phẩm:</span>
             <select id="product-review-filter-select" class="border border-[#e5e8ec] rounded px-2.5 py-1 bg-white text-gray-800 focus:outline-none focus:border-[#0066cc]">
               <option value="all">Tất cả sản phẩm</option>
             </select>
@@ -451,60 +443,91 @@
       </section>
     </div>
 
-    <!-- ==================== VIEW 5: MEMBER'S AREA ==================== -->
+    <!-- ==================== VIEW 5: MEMBER'S AREA (PURCHASED PACKAGES ONLY) ==================== -->
     <div id="view-member" class="page-view hidden max-w-6xl mx-auto py-4 space-y-5">
-      <div class="bg-white border border-[#e5e8ec] rounded-md p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4 mb-5">
-          <div class="flex items-center gap-3">
-            <img id="member-page-avatar" src="" alt="Avatar" class="hidden w-12 h-12 rounded-full object-cover border border-[#0066cc]/40" />
-            <div>
-              <div class="flex items-center gap-2">
-                <h1 data-i18n="memTitle" class="text-xl font-bold text-gray-900">Khu Vực Thành Viên</h1>
-                <span id="member-google-badge" class="hidden px-2 py-0.5 rounded bg-emerald-50 text-[#26a69a] border border-emerald-200 text-[11px] font-semibold">
-                  <i class="fa-brands fa-google mr-1"></i>Đã liên kết Google
-                </span>
-              </div>
-              <p data-i18n="memSubtitle" class="text-xs text-gray-500 mt-0.5">Tự cập nhật thông tin tài khoản, hạng thành viên, API Key và ghi chú cá nhân.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="btn-member-google-login" class="px-3.5 py-2 bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 text-xs font-semibold rounded cursor-pointer">
-              <i class="fa-brands fa-google text-[#0066cc] mr-1.5"></i><span data-i18n="btnGoogleAuth">Đăng nhập / Đăng ký với Google</span>
-            </button>
-            <button type="button" id="btn-member-open-admin-roles" class="admin-only-control hidden px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold rounded cursor-pointer">
-              <i class="fa-solid fa-users-gear text-amber-600 mr-1.5"></i><span data-i18n="btnManageAdminTeam">Quản lý & Thêm Quản trị viên</span>
-            </button>
-            <button type="button" id="btn-save-member" class="px-4 py-2 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-semibold rounded cursor-pointer">
-              <i class="fa-solid fa-floppy-disk mr-1.5"></i><span data-i18n="btnSaveChanges">Lưu thông tin</span>
-            </button>
-          </div>
+      <!-- Locked State (Not signed in or No purchased packages) -->
+      <div id="member-locked-gate" class="bg-white border border-[#e5e8ec] rounded-md p-8 sm:p-12 text-center space-y-4">
+        <div class="w-14 h-14 rounded-full bg-blue-50 text-[#0066cc] flex items-center justify-center mx-auto text-xl border border-blue-100">
+          <i class="fa-solid fa-lock"></i>
         </div>
+        <div class="max-w-lg mx-auto space-y-1.5">
+          <h1 data-i18n="memberGateTitle" class="text-lg sm:text-xl font-bold text-gray-900">Khu Vực Dành Riêng Cho Khách Hàng Đã Mua Sản Phẩm</h1>
+          <p id="member-gate-desc" class="text-xs text-gray-500 leading-relaxed">
+            Vui lòng đăng nhập bằng tài khoản đã dùng để mua gói dịch vụ tại Cửa hàng. Hệ thống sẽ tự động mở khóa đúng các gói mà Email của bạn đã sở hữu.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <button type="button" id="btn-member-gate-google" class="px-5 py-2.5 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-semibold rounded flex items-center gap-2 cursor-pointer shadow-2xs">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span data-i18n="btnGoogleAuth">Đăng nhập / Đăng ký</span>
+          </button>
+          <button type="button" data-route="shop" class="nav-trigger px-4 py-2.5 bg-[#f8fafc] hover:bg-gray-100 text-gray-700 border border-[#e5e8ec] text-xs font-semibold rounded cursor-pointer">
+            <i class="fa-solid fa-store mr-1.5 text-[#0066cc]"></i><span data-i18n="btnGoToShop">Đi tới Cửa hàng</span>
+          </button>
+        </div>
+      </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div>
-            <label data-i18n="memNameLabel" class="block font-semibold text-gray-700 mb-1">Tên hiển thị thành viên</label>
-            <input id="mem-input-name" type="text" placeholder="Nhập tên của bạn..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
-          </div>
-          <div>
-            <label data-i18n="memTierLabel" class="block font-semibold text-gray-700 mb-1">Hạng thành viên</label>
-            <input id="mem-input-tier" type="text" placeholder="Ví dụ: VIP Investor / Quản trị viên" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
-          </div>
-          <div>
-            <label data-i18n="memEmailLabel" class="block font-semibold text-gray-700 mb-1">Email liên hệ</label>
-            <input id="mem-input-email" type="email" placeholder="email@domain.com" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
-          </div>
-          <div>
-            <label data-i18n="memApiLabel" class="block font-semibold text-gray-700 mb-1">Mã API Key cá nhân</label>
-            <div class="flex gap-2">
-              <input id="mem-input-api" type="text" placeholder="Nhập hoặc dán API Key..." class="flex-1 border border-[#e5e8ec] rounded px-3 py-2 font-mono focus:outline-none focus:border-[#0066cc]" />
-              <button type="button" id="btn-copy-api" class="px-3 py-2 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded cursor-pointer" title="Sao chép">
-                <i class="fa-regular fa-copy"></i>
+      <!-- Unlocked State (Shows ONLY packages purchased by logged-in email + Admin Buyers Log) -->
+      <div id="member-unlocked-content" class="hidden space-y-5">
+        <div class="bg-white border border-[#e5e8ec] rounded-md p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4 mb-5">
+            <div class="flex items-center gap-3">
+              <img id="member-page-avatar" src="" alt="Avatar" class="w-12 h-12 rounded-full object-cover border border-[#0066cc]/40" />
+              <div>
+                <div class="flex items-center flex-wrap gap-2">
+                  <h1 id="member-display-fullname" class="text-lg font-bold text-gray-900">Thành viên BaHaiInvest®</h1>
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-[#26a69a] border border-emerald-200 text-[11px] font-semibold">
+                    <i class="fa-solid fa-circle-check mr-1"></i><span id="member-verified-email-badge">email@domain.com</span>
+                  </span>
+                </div>
+                <p id="member-registered-phone-line" class="text-xs text-gray-500 mt-0.5">Số điện thoại đăng ký mua hàng: --</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-member-open-admin-roles" class="admin-only-control hidden px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold rounded cursor-pointer">
+                <i class="fa-solid fa-users-gear text-amber-600 mr-1.5"></i><span data-i18n="btnManageAdminTeam">Quản lý & Thêm Quản trị viên</span>
+              </button>
+              <button type="button" data-route="shop" class="nav-trigger px-3.5 py-2 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-semibold rounded cursor-pointer">
+                <i class="fa-solid fa-plus mr-1"></i><span data-i18n="btnBuyMorePackages">Mua thêm gói mới</span>
               </button>
             </div>
           </div>
-          <div class="md:col-span-2">
-            <label data-i18n="memNotesLabel" class="block font-semibold text-gray-700 mb-1">Ghi chú chiến lược đầu tư</label>
-            <textarea id="mem-input-notes" rows="4" placeholder="Ghi chú kế hoạch giao dịch, danh mục theo dõi..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]"></textarea>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 data-i18n="myPurchasedPackagesHeading" class="text-sm font-bold text-gray-900">
+                <i class="fa-solid fa-box-open text-[#0066cc] mr-1.5"></i>Các Gói Sản Phẩm Bạn Đã Mua & Kích Hoạt
+              </h2>
+              <span id="member-owned-count" class="text-xs font-semibold text-[#0066cc]">0 gói</span>
+            </div>
+            <div id="member-owned-packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- Super Admin Only: Complete Customer Orders Registry (Email + Phone + Package) -->
+        <div class="admin-only-control hidden bg-white border border-[#e5e8ec] rounded-md p-6 space-y-3">
+          <div>
+            <h2 data-i18n="adminOrdersRegistryTitle" class="text-sm font-bold text-gray-900">
+              <i class="fa-solid fa-address-book text-[#0066cc] mr-1.5"></i>Quản Lý Khách Hàng Đã Mua Sản Phẩm (Email & Số Điện Thoại)
+            </h2>
+            <p data-i18n="adminOrdersRegistryDesc" class="text-xs text-gray-500 mt-0.5">
+              Chỉ các Email có trong danh sách dưới đây mới vào được Khu vực thành viên và chỉ xem được đúng gói họ đã mua.
+            </p>
+          </div>
+          <div class="overflow-x-auto border border-[#e5e8ec] rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#f8fafc] border-b border-[#e5e8ec] text-gray-700 font-semibold">
+                  <th class="py-2.5 px-3">Mã đơn</th>
+                  <th class="py-2.5 px-3">Email khách hàng</th>
+                  <th class="py-2.5 px-3">Số điện thoại</th>
+                  <th class="py-2.5 px-3">Gói sản phẩm đã mua</th>
+                  <th class="py-2.5 px-3">Ngày mua</th>
+                  <th class="py-2.5 px-3 text-center w-12"></th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-table-body" class="divide-y divide-gray-100"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -512,63 +535,86 @@
 
     <!-- ==================== VIEW 6: COMPANY (CÔNG TY) ==================== -->
     <div id="view-company" class="page-view hidden max-w-5xl mx-auto py-4 space-y-5">
-      <div class="bg-white border border-[#e5e8ec] rounded-md p-6 space-y-5">
+      <div class="bg-white border border-[#e5e8ec] rounded-md p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="comp-pill-about" data-company="about" data-i18n="compAbout" class="company-sub-btn comp-pill px-4 py-2 rounded text-xs font-semibold bg-[#0066cc] text-white cursor-pointer">Về chúng tôi</button>
-            <button type="button" id="comp-pill-methodology" data-company="methodology" data-i18n="compMethod" class="company-sub-btn comp-pill px-4 py-2 rounded text-xs font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer">Phương pháp tính chỉ số</button>
-            <button type="button" id="comp-pill-faq" data-company="faq" data-i18n="compFaq" class="company-sub-btn comp-pill px-4 py-2 rounded text-xs font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer">Câu hỏi thường gặp (FAQ)</button>
-            <button type="button" id="comp-pill-contact" data-company="contact" data-i18n="compContact" class="company-sub-btn comp-pill px-4 py-2 rounded text-xs font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer">Liên hệ hỗ trợ</button>
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-blue-50 text-[#0066cc] font-semibold text-xs mb-1">BaHaiInvest® Corporate</span>
+            <h1 id="company-page-heading" class="text-xl font-bold text-gray-900">Về chúng tôi</h1>
           </div>
-          <button type="button" id="btn-save-company" class="admin-only-control hidden px-4 py-2 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-semibold rounded cursor-pointer">
-            <i class="fa-solid fa-floppy-disk mr-1.5"></i><span data-i18n="btnSaveChanges">Lưu thông tin</span>
-          </button>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-company="about" class="company-sub-btn px-3 py-1.5 rounded border border-[#e5e8ec] hover:bg-blue-50 hover:text-[#0066cc] font-medium cursor-pointer" data-i18n="compAbout">Về chúng tôi</button>
+            <button type="button" data-company="methodology" class="company-sub-btn px-3 py-1.5 rounded border border-[#e5e8ec] hover:bg-blue-50 hover:text-[#0066cc] font-medium cursor-pointer" data-i18n="compMethod">Phương pháp tính chỉ số</button>
+            <button type="button" data-company="faq" class="company-sub-btn px-3 py-1.5 rounded border border-[#e5e8ec] hover:bg-blue-50 hover:text-[#0066cc] font-medium cursor-pointer" data-i18n="compFaq">Câu hỏi thường gặp (FAQ)</button>
+            <button type="button" data-company="contact" class="company-sub-btn px-3 py-1.5 rounded border border-[#e5e8ec] hover:bg-blue-50 hover:text-[#0066cc] font-medium cursor-pointer" data-i18n="compContact">Liên hệ hỗ trợ</button>
+          </div>
         </div>
 
-        <div class="space-y-3 text-xs">
-          <h1 id="company-page-heading" class="text-lg font-bold text-gray-900">Về chúng tôi</h1>
+        <div id="company-public-display" class="space-y-3 text-sm text-gray-700 leading-relaxed">
+          <h2 id="company-display-title" class="text-base font-bold text-gray-900"></h2>
+          <p id="company-display-body" class="text-xs text-gray-600 whitespace-pre-line leading-relaxed"></p>
+        </div>
+
+        <!-- Super Admin Editor for Company Pages -->
+        <div class="admin-only-control hidden border-t border-gray-100 pt-4 space-y-3 text-xs">
+          <div class="font-bold text-[#0066cc]"><i class="fa-solid fa-pen-to-square mr-1"></i>Chỉnh sửa nội dung mục này (Quản trị viên)</div>
           <div>
-            <label data-i18n="compHeadlineLabel" class="block font-semibold text-gray-700 mb-1">Tiêu đề mục</label>
-            <input id="company-input-title" type="text" placeholder="Nhập tiêu đề cho mục này..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+            <label class="block font-semibold text-gray-700 mb-1" data-i18n="compHeadlineLabel">Tiêu đề mục</label>
+            <input id="company-input-title" type="text" placeholder="Nhập tiêu đề..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
           </div>
           <div>
-            <label data-i18n="compBodyLabel" class="block font-semibold text-gray-700 mb-1">Nội dung chi tiết</label>
-            <textarea id="company-input-body" rows="8" placeholder="Nhập nội dung giới thiệu, phương pháp tính chỉ số, FAQ hoặc thông tin liên hệ hỗ trợ..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 leading-relaxed focus:outline-none focus:border-[#0066cc]"></textarea>
+            <label class="block font-semibold text-gray-700 mb-1" data-i18n="compBodyLabel">Nội dung chi tiết</label>
+            <textarea id="company-input-body" rows="6" placeholder="Nhập nội dung chi tiết..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]"></textarea>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" id="btn-save-company" class="px-4 py-2 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded cursor-pointer" data-i18n="btnSaveChanges">Lưu thông tin</button>
           </div>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- ==================== FLOATING MARKET SIGNAL SCORING BUTTON ==================== -->
-  <button type="button" id="btn-open-signal" class="fixed bottom-4 right-4 z-40 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition cursor-pointer">
-    <i class="fa-solid fa-satellite-dish"></i>
+  <!-- Floating Market Signal Scoring Button -->
+  <button type="button" id="btn-open-signal" class="fixed bottom-4 right-4 z-30 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 cursor-pointer transition">
+    <i class="fa-solid fa-tower-broadcast"></i>
     <span data-i18n="btnSignalScoring">ĐIỂM TÍN HIỆU THỊ TRƯỜNG</span>
   </button>
 
-  <!-- ==================== CART SLIDE-OVER DRAWER ==================== -->
-  <div id="cart-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/35"></div>
-  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-sm bg-white border-l border-[#e5e8ec] shadow-xl transform translate-x-full transition-transform duration-200 flex flex-col">
-    <div class="bg-[#0066cc] text-white px-4 py-3.5 flex items-center justify-between">
-      <h3 data-i18n="cartTitle" class="font-semibold text-sm">Giỏ Hàng BaHaiInvest®</h3>
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cart-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/40"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-[#e5e8ec] transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="bg-[#0066cc] text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+      <h3 class="font-semibold text-sm flex items-center gap-2">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span data-i18n="cartTitle">Giỏ Hàng BaHaiInvest®</span>
+      </h3>
       <button type="button" id="btn-close-cart" class="text-white/80 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
-    <div class="border-t border-[#e5e8ec] p-4 bg-[#f8fafc] space-y-2.5 text-xs">
-      <div>
-        <label class="block font-semibold text-gray-700 mb-1" data-i18n="cartBuyerEmailLabel">Email người mua (mở khóa quyền đánh giá sản phẩm):</label>
-        <input id="cart-buyer-email" type="email" placeholder="khachhang@email.com" class="w-full border border-[#e5e8ec] rounded px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#0066cc]" />
+    <div class="border-t border-[#e5e8ec] p-4 bg-[#f8fafc] space-y-3 text-xs shrink-0">
+      <div class="bg-white border border-[#e5e8ec] rounded p-3 space-y-2.5">
+        <div class="font-bold text-gray-800"><i class="fa-solid fa-user-check text-[#0066cc] mr-1"></i><span data-i18n="cartCustomerInfoTitle">Thông tin khách hàng nhận gói (Bắt buộc)</span></div>
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1" data-i18n="cartBuyerEmailLabel">Email đăng nhập xem gói *</label>
+          <input id="cart-buyer-email" type="email" required placeholder="nhapemail@gmail.com" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+        </div>
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1" data-i18n="cartBuyerPhoneLabel">Số điện thoại liên hệ *</label>
+          <input id="cart-buyer-phone" type="tel" required placeholder="09xx xxx xxx" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+        </div>
       </div>
-      <div class="flex items-center justify-between font-bold text-gray-900 text-sm pt-1">
+      <div class="flex items-center justify-between text-sm font-bold text-gray-900">
         <span data-i18n="cartTotal">Tổng cộng:</span>
         <span id="cart-subtotal" class="text-[#0066cc]">$0.00</span>
       </div>
-      <button type="button" id="btn-checkout-cart" data-i18n="cartCheckout" class="w-full py-2.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded cursor-pointer">Xác Nhận Thanh Toán</button>
+      <button type="button" id="btn-checkout-cart" class="w-full py-2.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded cursor-pointer">
+        <span data-i18n="cartCheckout">Xác Nhận Thanh Toán & Kích Hoạt Gói</span>
+      </button>
     </div>
   </aside>
 
   <!-- ==================== MODALS ==================== -->
-  <!-- 1. Create Portfolio Modal -->
+
+  <!-- 1. Create Index / Portfolio Modal -->
   <div id="create-index-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
     <div class="bg-white rounded-md shadow-xl border border-[#e5e8ec] w-full max-w-md overflow-hidden">
       <div class="bg-[#0066cc] text-white px-4 py-3 flex items-center justify-between">
@@ -577,25 +623,27 @@
       </div>
       <form id="form-create-index" class="p-5 space-y-3 text-xs">
         <div>
-          <label class="block font-semibold text-gray-700 mb-1" data-i18n="colUser">Người tạo</label>
-          <input id="idx-user" type="text" placeholder="BaHai™" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
-        </div>
-        <div>
           <label class="block font-semibold text-gray-700 mb-1" data-i18n="colDesc">Tên chỉ số / Danh mục *</label>
-          <input id="idx-name" type="text" required placeholder="Ví dụ: BaHai™ 30 Crypto Index (80:20)" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+          <input id="idx-name" type="text" required placeholder="Ví dụ: BaHai™ Alpha Portfolio" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
         </div>
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block font-semibold text-gray-700 mb-1" data-i18n="colLast">Giá trị</label>
-            <input id="idx-last" type="text" placeholder="1,315.44" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+            <label class="block font-semibold text-gray-700 mb-1" data-i18n="colUser">Người tạo</label>
+            <input id="idx-user" type="text" placeholder="BaHai™" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
           </div>
           <div>
+            <label class="block font-semibold text-gray-700 mb-1" data-i18n="colLast">Giá trị</label>
+            <input id="idx-last" type="text" placeholder="1,000.00" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
             <label class="block font-semibold text-gray-700 mb-1" data-i18n="col24h">24h</label>
-            <input id="idx-24h" type="text" placeholder="+0.18%" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+            <input id="idx-24h" type="text" placeholder="+1.25%" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
           </div>
           <div>
             <label class="block font-semibold text-gray-700 mb-1" data-i18n="col1m">1 Tháng</label>
-            <input id="idx-1m" type="text" placeholder="-12.50%" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+            <input id="idx-1m" type="text" placeholder="+5.40%" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
           </div>
         </div>
         <div class="pt-2 flex justify-end gap-2">
@@ -737,7 +785,7 @@
         </div>
         <div>
           <label class="block font-semibold text-gray-700 mb-1" data-i18n="postBodyLabel">Mô tả / Ghi chú phân tích kèm theo</label>
-          <textarea id="post-body" rows="3" placeholder="Viết tóm tắt nội dung video hoặc bài phân tích..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]"></textarea>
+          <textarea id="post-body" rows="4" placeholder="Nhập tóm tắt nội dung video hoặc bài phân tích chi tiết..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]"></textarea>
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" data-close-modal="new-post-modal" class="px-3.5 py-1.5 border border-gray-300 rounded text-gray-700 cursor-pointer" data-i18n="btnCancel">Hủy</button>
@@ -747,39 +795,34 @@
     </div>
   </div>
 
-  <!-- 6. Theater View Modal for Blog Videos -->
-  <div id="theater-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-    <div class="bg-white rounded-md shadow-2xl border border-[#e5e8ec] w-full max-w-3xl overflow-hidden max-h-[92vh] flex flex-col">
+  <!-- 6. Theater View Modal -->
+  <div id="theater-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-md shadow-xl border border-[#e5e8ec] w-full max-w-3xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="bg-[#0066cc] text-white px-4 py-3 flex items-center justify-between shrink-0">
-        <h3 id="theater-title" class="font-semibold text-sm truncate pr-4">Video</h3>
+        <h3 id="theater-title" class="font-semibold text-sm truncate pr-4">Video / Bài viết</h3>
         <button type="button" data-close-modal="theater-modal" class="text-white/80 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div id="theater-body" class="p-4 overflow-y-auto space-y-3"></div>
+      <div id="theater-body" class="p-5 overflow-y-auto space-y-4"></div>
     </div>
   </div>
 
-  <!-- 7. Admin: Manage Verified Clients Modal -->
+  <!-- 7. Manage Verified Clients Modal (Admin) -->
   <div id="manage-clients-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-    <div class="bg-white rounded-md shadow-xl border border-[#e5e8ec] w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="bg-[#0066cc] text-white px-4 py-3 flex items-center justify-between shrink-0">
+    <div class="bg-white rounded-md shadow-xl border border-[#e5e8ec] w-full max-w-lg overflow-hidden">
+      <div class="bg-[#0066cc] text-white px-4 py-3 flex items-center justify-between">
         <h3 data-i18n="btnManageClients" class="font-semibold text-sm">Admin: Quản lý khách hàng được phép đánh giá</h3>
         <button type="button" data-close-modal="manage-clients-modal" class="text-white/80 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="p-5 space-y-4 text-xs overflow-y-auto">
-        <p class="text-gray-600 leading-relaxed" data-i18n="manageClientsHint">
+      <div class="p-5 space-y-4 text-xs">
+        <p class="text-gray-600" data-i18n="manageClientsHint">
           Thêm Email hoặc Mã khách hàng của bạn vào danh sách dưới đây. Chỉ những khách hàng này (hoặc đã mua hàng) mới được phép gửi đánh giá ở Phần 1.
         </p>
-        <form id="form-add-client" class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#f8fafc] p-3 rounded border border-[#e5e8ec]">
-          <input id="client-add-name" type="text" required placeholder="Tên khách hàng *" class="border border-[#e5e8ec] rounded px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#0066cc]" />
-          <input id="client-add-identifier" type="text" required placeholder="Email hoặc Mã KH *" class="border border-[#e5e8ec] rounded px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#0066cc]" />
-          <button type="submit" class="px-3 py-1.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded cursor-pointer">
-            <i class="fa-solid fa-plus mr-1"></i><span data-i18n="btnAddClient">Cấp quyền</span>
-          </button>
+        <form id="form-add-client" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <input id="client-add-name" type="text" required placeholder="Tên khách hàng *" class="sm:col-span-5 border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+          <input id="client-add-identifier" type="text" required placeholder="Email hoặc Mã KH *" class="sm:col-span-5 border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+          <button type="submit" class="sm:col-span-2 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded py-2 cursor-pointer" data-i18n="btnAddClient">Cấp quyền</button>
         </form>
-        <div class="space-y-1.5">
-          <div class="font-semibold text-gray-800" data-i18n="verifiedClientsListTitle">Danh sách khách hàng đã được cấp quyền:</div>
-          <div id="verified-clients-list" class="divide-y divide-gray-100 border border-[#e5e8ec] rounded max-h-52 overflow-y-auto"></div>
-        </div>
+        <div class="border border-[#e5e8ec] rounded max-h-56 overflow-y-auto divide-y divide-gray-100" id="verified-clients-list"></div>
       </div>
     </div>
   </div>
@@ -788,7 +831,7 @@
   <div id="add-personal-review-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
     <div class="bg-white rounded-md shadow-xl border border-[#e5e8ec] w-full max-w-md overflow-hidden">
       <div class="bg-[#0066cc] text-white px-4 py-3 flex items-center justify-between">
-        <h3 data-i18n="part1Title" class="font-semibold text-sm">Đánh Giá Về Tôi (Chỉ Dành Cho Khách Hàng Của Tôi)</h3>
+        <h3 data-i18n="part1Title" class="font-semibold text-sm">Đánh Giá Về Bá Hải & Allies (Chỉ Dành Cho Khách Hàng Của Bá Hải & Allies)</h3>
         <button type="button" data-close-modal="add-personal-review-modal" class="text-white/80 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="form-personal-review" class="p-5 space-y-3 text-xs">
@@ -798,7 +841,7 @@
         </div>
         <div>
           <label class="block font-semibold text-gray-700 mb-1" data-i18n="clientVerifyInputLabel">Email hoặc Mã khách hàng xác thực *</label>
-          <input id="prev-identifier" type="text" required placeholder="Nhập Email hoặc Mã khách hàng của bạn..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
+          <input id="prev-identifier" type="text" required placeholder="Nhập Email hoặc Mã khách hàng..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
@@ -821,8 +864,8 @@
           </select>
         </div>
         <div>
-          <label class="block font-semibold text-gray-700 mb-1" data-i18n="reviewContentLabel">Nội dung đánh giá về tôi *</label>
-          <textarea id="prev-text" rows="3" required placeholder="Chia sẻ trải nghiệm làm việc, tư vấn hoặc đồng hành đầu tư cùng tôi..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]"></textarea>
+          <label class="block font-semibold text-gray-700 mb-1" data-i18n="reviewContentLabel">Nội dung đánh giá về Bá Hải & Allies *</label>
+          <textarea id="prev-text" rows="3" required placeholder="Chia sẻ trải nghiệm làm việc, tư vấn hoặc đồng hành đầu tư cùng Bá Hải & Allies..." class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]"></textarea>
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" data-close-modal="add-personal-review-modal" class="px-3.5 py-1.5 border border-gray-300 rounded text-gray-700 cursor-pointer" data-i18n="btnCancel">Hủy</button>
@@ -929,42 +972,138 @@
     </div>
   </div>
 
-  <!-- 12. Google Auth & Firebase Configuration Modal -->
-  <div id="google-auth-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-    <div class="bg-white rounded-md shadow-xl border border-[#e5e8ec] w-full max-w-md overflow-hidden">
-      <div class="bg-[#0066cc] text-white px-4 py-3 flex items-center justify-between">
-        <h3 class="font-semibold text-sm flex items-center gap-2">
-          <i class="fa-brands fa-google"></i>
-          <span data-i18n="googleModalTitle">Đăng Nhập / Đăng Ký Tài Khoản Google</span>
-        </h3>
-        <button type="button" data-close-modal="google-auth-modal" class="text-white/80 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="p-5 space-y-4 text-xs">
-        <div class="bg-blue-50 border border-blue-100 rounded p-3 text-gray-700 space-y-1.5">
-          <div class="font-bold text-[#0066cc]" data-i18n="firebaseRealHeading">1. Đăng nhập Google thật (Firebase Authentication)</div>
-          <p class="text-[11px] leading-relaxed" data-i18n="firebaseRealDesc">
-            Dán đối tượng cấu hình <code>firebaseConfig</code> từ Firebase Console (đã bật Google Sign-In) để bật cửa sổ xác thực Google OAuth chính thức.
-          </p>
-          <textarea id="firebase-config-textarea" rows="4" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}' class="w-full border border-[#e5e8ec] rounded p-2 font-mono text-[11px] bg-white focus:outline-none focus:border-[#0066cc]"></textarea>
-          <div class="flex items-center justify-end gap-2 pt-1">
-            <button type="button" id="btn-save-firebase-and-login" class="px-3.5 py-1.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded cursor-pointer">
-              <i class="fa-brands fa-google mr-1"></i><span data-i18n="btnSaveConfigGoogle">Lưu cấu hình & Mở Google Sign-In</span>
+  <!-- 12. Clean Login / Register / Direct Google Sign-In Modal -->
+  <div id="google-auth-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-md shadow-2xl border border-[#e5e8ec] w-full max-w-[490px] p-6 sm:p-7 relative">
+      <button type="button" data-close-modal="google-auth-modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 cursor-pointer p-1">
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+
+      <!-- LOGIN VIEW -->
+      <div id="auth-view-login" class="space-y-4">
+        <h3 id="auth-modal-heading" data-i18n="loginHeading" class="text-[22px] font-semibold text-gray-900">Đăng nhập</h3>
+
+        <form id="form-standard-login" class="space-y-3.5">
+          <div>
+            <input id="login-identifier" type="text" required placeholder="Email hoặc Tên đăng nhập" class="w-full border border-[#d1d5db] rounded px-3.5 py-2.5 text-[14px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0066cc]" />
+          </div>
+          <div>
+            <input id="login-password" type="password" required placeholder="Mật khẩu" class="w-full border border-[#d1d5db] rounded px-3.5 py-2.5 text-[14px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0066cc]" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2.5">
+              <button type="submit" id="btn-submit-login" class="px-5 py-2.5 rounded text-[13.5px] font-semibold bg-[#e5e7eb] text-gray-400 transition cursor-pointer">
+                <span data-i18n="btnLoginSubmit">Đăng nhập</span>
+              </button>
+
+              <button type="button" id="btn-direct-google-login" class="flex items-center gap-2.5 px-4 py-2.5 bg-white hover:bg-gray-50 border border-[#d1d5db] rounded text-[13.5px] font-medium text-gray-700 shadow-2xs transition cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                </svg>
+                <span data-i18n="btnDirectGoogle">Đăng nhập bằng Google</span>
+              </button>
+            </div>
+
+            <button type="button" id="btn-switch-forgot" class="text-[13px] font-semibold text-[#0066cc] hover:underline cursor-pointer">
+              <span data-i18n="forgotPassLink">Quên mật khẩu?</span>
             </button>
           </div>
-        </div>
+        </form>
 
-        <div class="border-t border-gray-200 pt-3 space-y-2.5">
-          <div class="font-bold text-gray-800" data-i18n="quickGoogleHeading">2. Hoặc đăng nhập tài khoản Google tức thì (Không cần cấu hình)</div>
-          <form id="form-quick-google-login" class="space-y-2">
-            <input id="quick-google-name" type="text" required placeholder="Họ và tên Google của bạn (VD: Nguyễn Văn A)" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
-            <input id="quick-google-email" type="email" required placeholder="Địa chỉ Gmail của bạn (VD: tenban@gmail.com)" class="w-full border border-[#e5e8ec] rounded px-3 py-2 focus:outline-none focus:border-[#0066cc]" />
-            <button type="submit" class="w-full py-2 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded flex items-center justify-center gap-2 cursor-pointer">
-              <i class="fa-brands fa-google"></i>
-              <span data-i18n="btnContinueWithGoogle">Tiếp tục với tài khoản Gmail này</span>
-            </button>
+        <!-- Direct Google Account Quick Picker -->
+        <div id="direct-google-chooser-box" class="hidden border border-[#e5e8ec] rounded-md bg-[#f8fafc] p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-gray-800"><i class="fa-brands fa-google text-[#4285F4] mr-1.5"></i><span data-i18n="chooseGoogleAccLabel">Chọn tài khoản Google của bạn:</span></span>
+            <button type="button" id="btn-close-google-chooser" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div id="one-click-google-accounts-list" class="divide-y divide-gray-100 border border-[#e5e8ec] rounded bg-white overflow-hidden"></div>
+          <form id="form-direct-google-email" class="flex gap-1.5 pt-1">
+            <input id="direct-google-email-input" type="email" required placeholder="Nhập Gmail khác (vd: ban@gmail.com)..." class="flex-1 border border-[#d1d5db] rounded px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#0066cc]" />
+            <button type="submit" class="px-3 py-1.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded cursor-pointer">OK</button>
           </form>
         </div>
+
+        <div class="pt-2 text-[13.5px] text-gray-600">
+          <span data-i18n="noAccountPrompt">Nếu bạn chưa có tài khoản, vui lòng nhấn</span>
+          <button type="button" id="btn-switch-to-register" class="font-semibold text-[#0066cc] hover:underline mx-1 cursor-pointer" data-i18n="clickHereWord">tại đây</button>
+          <span data-i18n="toRegisterWord">để đăng ký.</span>
+        </div>
       </div>
+
+      <!-- REGISTER VIEW -->
+      <div id="auth-view-register" class="hidden space-y-4">
+        <h3 data-i18n="registerHeading" class="text-[22px] font-semibold text-gray-900">Đăng ký tài khoản</h3>
+
+        <form id="form-standard-register" class="space-y-3">
+          <div>
+            <input id="reg-username" type="text" required placeholder="Tên hiển thị / Username *" class="w-full border border-[#d1d5db] rounded px-3.5 py-2.5 text-[14px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0066cc]" />
+          </div>
+          <div>
+            <input id="reg-email" type="email" required placeholder="Địa chỉ Email *" class="w-full border border-[#d1d5db] rounded px-3.5 py-2.5 text-[14px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0066cc]" />
+          </div>
+          <div>
+            <input id="reg-password" type="password" required minlength="4" placeholder="Mật khẩu *" class="w-full border border-[#d1d5db] rounded px-3.5 py-2.5 text-[14px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0066cc]" />
+          </div>
+          <div>
+            <input id="reg-password-confirm" type="password" required minlength="4" placeholder="Nhập lại mật khẩu *" class="w-full border border-[#d1d5db] rounded px-3.5 py-2.5 text-[14px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0066cc]" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="submit" class="px-5 py-2.5 bg-[#0066cc] hover:bg-[#0052a3] text-white rounded text-[13.5px] font-semibold transition cursor-pointer">
+              <span data-i18n="btnRegisterSubmit">Đăng ký</span>
+            </button>
+            <button type="button" id="btn-register-google" class="flex items-center gap-2.5 px-4 py-2.5 bg-white hover:bg-gray-50 border border-[#d1d5db] rounded text-[13.5px] font-medium text-gray-700 shadow-2xs transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+              </svg>
+              <span data-i18n="btnDirectGoogle">Đăng nhập bằng Google</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-2 text-[13.5px] text-gray-600">
+          <span data-i18n="haveAccountPrompt">Đã có tài khoản? Nhấn</span>
+          <button type="button" id="btn-switch-to-login" class="font-semibold text-[#0066cc] hover:underline mx-1 cursor-pointer" data-i18n="clickHereWord">tại đây</button>
+          <span data-i18n="toLoginWord">để đăng nhập.</span>
+        </div>
+      </div>
+
+      <!-- FORGOT PASSWORD VIEW -->
+      <div id="auth-view-forgot" class="hidden space-y-4">
+        <h3 data-i18n="forgotHeading" class="text-[20px] font-semibold text-gray-900">Khôi phục mật khẩu</h3>
+        <form id="form-forgot-password" class="space-y-3">
+          <input id="forgot-email" type="email" required placeholder="Nhập Email đã đăng ký *" class="w-full border border-[#d1d5db] rounded px-3.5 py-2.5 text-[14px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0066cc]" />
+          <input id="forgot-new-password" type="password" required minlength="4" placeholder="Nhập mật khẩu mới *" class="w-full border border-[#d1d5db] rounded px-3.5 py-2.5 text-[14px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0066cc]" />
+          <div class="flex items-center justify-between pt-1">
+            <button type="submit" class="px-5 py-2.5 bg-[#0066cc] hover:bg-[#0052a3] text-white rounded text-[13.5px] font-semibold cursor-pointer">
+              <span data-i18n="btnResetPassSubmit">Đặt lại mật khẩu</span>
+            </button>
+            <button type="button" id="btn-back-from-forgot" class="text-[13px] font-semibold text-[#0066cc] hover:underline cursor-pointer">
+              <span data-i18n="backToLoginLink">← Quay lại đăng nhập</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Collapsible Firebase Google OAuth Config (for live domain popup) -->
+      <details class="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-500">
+        <summary class="cursor-pointer font-medium text-gray-500 hover:text-[#0066cc] select-none">
+          <i class="fa-solid fa-gear mr-1"></i><span data-i18n="firebaseRealHeading">Cấu hình Google OAuth chính thức (Firebase)</span>
+        </summary>
+        <div class="pt-2 space-y-2">
+          <textarea id="firebase-config-textarea" rows="3" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}' class="w-full border border-[#e5e8ec] rounded p-2 font-mono text-[11px] bg-white focus:outline-none focus:border-[#0066cc]"></textarea>
+          <button type="button" id="btn-save-firebase-and-login" class="w-full py-1.5 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded cursor-pointer">
+            <span data-i18n="btnSaveConfigGoogle">Lưu cấu hình & Mở Google Sign-In</span>
+          </button>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -996,7 +1135,7 @@
             <input id="admin-staff-name" type="text" required placeholder="VD: Nguyễn Văn B" class="w-full border border-[#e5e8ec] rounded px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#0066cc]" />
           </div>
           <div class="sm:col-span-4">
-            <label class="block font-semibold text-gray-700 mb-1" data-i18n="adminStaffEmailLabel">Email Google *</label>
+            <label class="block font-semibold text-gray-700 mb-1" data-i18n="adminStaffEmailLabel">Email đăng nhập *</label>
             <input id="admin-staff-email" type="email" required placeholder="nhanvien@gmail.com" class="w-full border border-[#e5e8ec] rounded px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#0066cc]" />
           </div>
           <div class="sm:col-span-4">
@@ -1018,8 +1157,15 @@
           <div class="border border-[#e5e8ec] rounded divide-y divide-gray-100">
             <div class="flex items-center justify-between px-3 py-2.5 bg-amber-50/60">
               <div>
-                <div class="font-bold text-gray-900">Chủ sở hữu hệ thống (Super Admin)</div>
+                <div class="font-bold text-gray-900">Chủ sở hữu hệ thống #1 (Super Admin)</div>
                 <div class="text-[11px] text-gray-600 font-mono">zedbvlienminh@gmail.com</div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 text-[10.5px] font-bold">TOÀN QUYỀN</span>
+            </div>
+            <div class="flex items-center justify-between px-3 py-2.5 bg-amber-50/60">
+              <div>
+                <div class="font-bold text-gray-900">Chủ sở hữu hệ thống #2 (Super Admin)</div>
+                <div class="text-[11px] text-gray-600 font-mono">aisijsvxuxwksobx@proton.me</div>
               </div>
               <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 text-[10.5px] font-bold">TOÀN QUYỀN</span>
             </div>
@@ -1076,8 +1222,8 @@
     (function () {
       'use strict';
 
-      const ADMIN_EMAIL = 'zedbvlienminh@gmail.com';
-      const STORAGE_KEY = 'bahaiinvest_workspace_v3';
+      const SUPER_ADMIN_EMAILS = ['zedbvlienminh@gmail.com', 'aisijsvxuxwksobx@proton.me'];
+      const STORAGE_KEY = 'bahaiinvest_workspace_v4';
       const FIREBASE_CFG_KEY = 'bahaiinvest_firebase_cfg_v1';
       let firebaseAuthInstance = null;
       let currentLang = 'vi';
@@ -1091,10 +1237,15 @@
       let cartItems = [];
       let countdownSeconds = 36 * 60 + 38;
 
+      function isSuperAdminEmail(email) {
+        const clean = String(email || '').trim().toLowerCase();
+        return SUPER_ADMIN_EMAILS.indexOf(clean) !== -1;
+      }
+
       function getUserRole() {
         if (!appState || !appState.googleUser || !appState.googleUser.email) return 'guest';
         const email = String(appState.googleUser.email).trim().toLowerCase();
-        if (email === ADMIN_EMAIL) return 'owner';
+        if (isSuperAdminEmail(email)) return 'owner';
         const staff = (appState.adminMembers || []).find(function (m) {
           return String(m.email || '').trim().toLowerCase() === email;
         });
@@ -1143,7 +1294,12 @@
           purchasedOrders: [],
           personalReviews: [],
           productReviews: [],
+          registeredUsers: [],
           googleUser: null,
+          savedGoogleAccounts: [
+            { name: 'Bá Hải (Super Admin #1)', email: 'zedbvlienminh@gmail.com', photoURL: '' },
+            { name: 'Super Admin #2 (Proton)', email: 'aisijsvxuxwksobx@proton.me', photoURL: '' }
+          ],
           member: { name: '', tier: '', email: '', apiKey: '', notes: '' },
           company: {
             about: { title: '', body: '' },
@@ -1157,11 +1313,11 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('bahaiinvest_workspace_v3');
           if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
           const base = createDefaultState();
-          return {
+          const merged = {
             ...base,
             ...parsed,
             tagline: { ...base.tagline, ...(parsed.tagline || {}) },
@@ -1171,6 +1327,17 @@
             company: { ...base.company, ...(parsed.company || {}) },
             signal: { ...base.signal, ...(parsed.signal || {}) }
           };
+          if (!merged.savedGoogleAccounts) merged.savedGoogleAccounts = [];
+          SUPER_ADMIN_EMAILS.forEach(function (adminEmail, idx) {
+            if (!merged.savedGoogleAccounts.some(function (a) { return String(a.email || '').toLowerCase() === adminEmail; })) {
+              merged.savedGoogleAccounts.unshift({
+                name: idx === 0 ? 'Bá Hải (Super Admin #1)' : 'Super Admin #2 (Proton)',
+                email: adminEmail,
+                photoURL: ''
+              });
+            }
+          });
+          return merged;
         } catch (err) {
           return createDefaultState();
         }
@@ -1181,9 +1348,7 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        } catch (err) {
-          // Safe fallback if storage is disabled
-        }
+        } catch (err) {}
       }
 
       const i18n = {
@@ -1198,18 +1363,42 @@
           compMethod: 'Phương pháp tính chỉ số',
           compFaq: 'Câu hỏi thường gặp (FAQ)',
           compContact: 'Liên hệ hỗ trợ',
-          userProfile: 'Hồ sơ cá nhân',
-          userSettings: 'Cài đặt tài khoản',
-          btnGoogleAuth: 'Đăng nhập / Đăng ký với Google',
+          userMyPackages: 'Gói đã mua của tôi',
+          btnGoogleAuth: 'Đăng nhập / Đăng ký',
           btnFirebaseConfig: 'Cấu hình Firebase Google OAuth',
-          btnSignOut: 'Đăng xuất tài khoản Google',
-          adminWorkspaceBadge: 'Quản trị viên tối cao (zedbvlienminh@gmail.com)',
-          googleModalTitle: 'Đăng Nhập / Đăng Ký Tài Khoản Google',
-          firebaseRealHeading: '1. Đăng nhập Google thật (Firebase Authentication)',
-          firebaseRealDesc: 'Dán cấu hình firebaseConfig từ Firebase Console (đã bật Google Sign-In) để bật cửa sổ xác thực Google OAuth chính thức.',
+          btnSignOut: 'Đăng xuất tài khoản',
+          adminWorkspaceBadge: 'Quản trị viên tối cao (Toàn quyền)',
+          loginHeading: 'Đăng nhập',
+          btnLoginSubmit: 'Đăng nhập',
+          btnDirectGoogle: 'Đăng nhập bằng Google',
+          forgotPassLink: 'Quên mật khẩu?',
+          chooseGoogleAccLabel: 'Chọn tài khoản Google của bạn:',
+          noAccountPrompt: 'Nếu bạn chưa có tài khoản, vui lòng nhấn',
+          clickHereWord: 'tại đây',
+          toRegisterWord: 'để đăng ký.',
+          registerHeading: 'Đăng ký tài khoản',
+          btnRegisterSubmit: 'Đăng ký',
+          haveAccountPrompt: 'Đã có tài khoản? Nhấn',
+          toLoginWord: 'để đăng nhập.',
+          forgotHeading: 'Khôi phục mật khẩu',
+          btnResetPassSubmit: 'Đặt lại mật khẩu',
+          backToLoginLink: '← Quay lại đăng nhập',
+          googleModalTitle: 'Đăng nhập / Đăng ký',
+          oneClickChooseHeading: 'Nhấp 1 lần vào tài khoản để đăng nhập ngay:',
+          addAnotherGmailHeading: 'Hoặc đăng nhập bằng địa chỉ Email khác:',
+          firebaseRealHeading: 'Cấu hình Google OAuth chính thức (Firebase)',
+          firebaseRealDesc: 'Dán đối tượng firebaseConfig từ Firebase Console để bật cửa sổ chọn tài khoản Google tự động 1 chạm.',
           btnSaveConfigGoogle: 'Lưu cấu hình & Mở Google Sign-In',
-          quickGoogleHeading: '2. Hoặc đăng nhập tài khoản Google tức thì (Không cần cấu hình)',
-          btnContinueWithGoogle: 'Tiếp tục với tài khoản Gmail này',
+          btnContinueWithGoogle: 'Đăng nhập ngay với Email này',
+          memberGateTitle: 'Khu Vực Dành Riêng Cho Khách Hàng Đã Mua Sản Phẩm',
+          btnGoToShop: 'Đi tới Cửa hàng',
+          btnBuyMorePackages: 'Mua thêm gói mới',
+          myPurchasedPackagesHeading: 'Các Gói Sản Phẩm Bạn Đã Mua & Kích Hoạt',
+          adminOrdersRegistryTitle: 'Quản Lý Khách Hàng Đã Mua Sản Phẩm (Email & Số Điện Thoại)',
+          adminOrdersRegistryDesc: 'Chỉ các Email có trong danh sách dưới đây mới vào được Khu vực thành viên và chỉ xem được đúng gói họ đã mua.',
+          cartCustomerInfoTitle: 'Thông tin khách hàng nhận gói (Bắt buộc)',
+          cartBuyerEmailLabel: 'Email đăng nhập xem gói *',
+          cartBuyerPhoneLabel: 'Số điện thoại liên hệ *',
           btnManageAdminTeam: 'Quản lý & Thêm Quản trị viên',
           adminRolesModalTitle: 'Quản Lý Thành Viên Quản Trị & Phân Cấp Quyền',
           roleLvl1Title: 'Quản trị viên Cấp 1 (Vlog / Blog)',
@@ -1217,15 +1406,14 @@
           roleLvl2Title: 'Quản trị viên Cấp 2 (Cửa hàng & Vlog)',
           roleLvl2Desc: 'Có quyền chỉnh sửa, thêm và xóa sản phẩm trong Cửa hàng và bài đăng ở Blog / Vlog.',
           adminStaffNameLabel: 'Tên thành viên *',
-          adminStaffEmailLabel: 'Email Google *',
+          adminStaffEmailLabel: 'Email đăng nhập *',
           adminStaffLevelLabel: 'Cấp độ quản trị *',
           optLevel1: 'Cấp 1 — Chỉ đăng & xóa Vlog/Blog',
           optLevel2: 'Cấp 2 — Sửa Cửa hàng & Vlog/Blog',
           btnAddAdminMember: 'Thêm thành viên quản trị',
           adminTeamListTitle: 'Danh sách Ban Quản Trị hiện tại:',
           editProductTitle: 'Chỉnh Sửa Sản Phẩm Cửa Hàng',
-          selfEditBadge: 'Không gian tự cập nhật dữ liệu',
-          selfEditHint: 'Tự nhập & chỉnh sửa mọi mục — lưu tự động trên trình duyệt.',
+          selfEditHint: 'Toàn quyền chỉnh sửa & quản lý dữ liệu toàn trang.',
           btnExportJson: 'Xuất JSON',
           btnImportJson: 'Nhập JSON',
           btnClearAll: 'Xóa trống dữ liệu',
@@ -1256,9 +1444,9 @@
           btnAddComponent: '+ Thêm tài sản thành phần',
           autoSaveLabel: 'Tự động lưu khi nhập',
           shopTitle: 'Cửa Hàng Gói Dịch Vụ & Sản Phẩm',
-          shopSubtitle: 'Tự thêm các sản phẩm, gói tín hiệu hoặc khóa học của bạn. Khách hàng mua tại đây sẽ tự động được mở quyền đánh giá sản phẩm.',
+          shopSubtitle: 'Tự thêm các sản phẩm, gói tín hiệu hoặc khóa học của bạn. Khách hàng mua tại đây sẽ tự động được mở quyền xem gói và đánh giá sản phẩm.',
           btnAddProduct: '+ Thêm sản phẩm mới',
-          blogTitle: 'Blog Video & Phân Tích Thị Trường',
+          blogTitle: 'Blog / Vlog Video & Phân Tích Thị Trường',
           blogSubtitle: 'Đăng tải trực tiếp video YouTube (16:9), YouTube Shorts (9:16), Facebook Video / Reels hoặc bài viết.',
           btnNewPost: '+ Đăng Video / Bài Viết Mới',
           filterAll: 'Tất cả',
@@ -1277,39 +1465,30 @@
           postCatLabel: 'Chuyên mục / Thẻ',
           postBodyLabel: 'Mô tả / Ghi chú phân tích kèm theo',
           testTitle: 'Đánh Giá Từ Khách Hàng & Sản Phẩm',
-          testSubtitle: 'Gồm 2 phần độc lập: Phần 1 đánh giá cá nhân (chỉ khách hàng của tôi) và Phần 2 đánh giá sản phẩm (khách đã mua & sử dụng).',
+          testSubtitle: 'Gồm 2 phần độc lập: Phần 1 đánh giá về Bá Hải & Allies (chỉ khách hàng của Bá Hải & Allies) và Phần 2 đánh giá sản phẩm (khách đã mua & sử dụng).',
           btnManageClients: 'Admin: Quản lý khách hàng được phép đánh giá',
           part1Badge: 'PHẦN 1',
-          part1Title: 'Đánh Giá Về Tôi (Chỉ Dành Cho Khách Hàng Của Tôi)',
-          part1Desc: 'Chỉ khách hàng có Email hoặc Mã khách hàng nằm trong danh sách khách hàng xác thực mới được phép gửi nhận xét về tôi.',
-          btnWritePersonalReview: '+ Viết đánh giá về tôi',
+          part1Title: 'Đánh Giá Về Bá Hải & Allies (Chỉ Dành Cho Khách Hàng Của Bá Hải & Allies)',
+          part1Desc: 'Chỉ khách hàng có Email hoặc Mã khách hàng nằm trong danh sách khách hàng xác thực mới được phép gửi nhận xét về Bá Hải & Allies.',
+          btnWritePersonalReview: '+ Viết đánh giá về Bá Hải & Allies',
           part2Badge: 'PHẦN 2',
           part2Title: 'Đánh Giá Về Sản Phẩm (Khách Hàng Đã Mua & Sử Dụng)',
           part2Desc: 'Khách hàng chọn sản phẩm đã mua tại Cửa hàng (xác thực qua Email người mua hoặc Mã đơn hàng) để chấm sao và chia sẻ trải nghiệm sử dụng.',
           btnWriteProductReview: '+ Đánh giá sản phẩm đã mua',
           filterByProductLabel: 'Lọc theo sản phẩm:',
-          cartBuyerEmailLabel: 'Email người mua (mở khóa quyền đánh giá sản phẩm):',
           manageClientsHint: 'Thêm Email hoặc Mã khách hàng của bạn vào danh sách dưới đây. Chỉ những khách hàng này (hoặc đã mua hàng) mới được phép gửi đánh giá ở Phần 1.',
           btnAddClient: 'Cấp quyền',
-          verifiedClientsListTitle: 'Danh sách khách hàng đã được cấp quyền:',
           personalVerifyNotice: 'Yêu cầu xác thực: Nhập đúng Email hoặc Mã khách hàng đã được cấp quyền.',
           clientVerifyInputLabel: 'Email hoặc Mã khách hàng xác thực *',
           clientDisplayNameLabel: 'Tên hiển thị *',
           clientRoleLabel: 'Vai trò / Lĩnh vực',
           ratingStarsLabel: 'Mức độ hài lòng (1 - 5 sao) *',
-          reviewContentLabel: 'Nội dung đánh giá về tôi *',
+          reviewContentLabel: 'Nội dung đánh giá về Bá Hải & Allies *',
           btnSubmitReview: 'Gửi đánh giá',
           selectProductLabel: 'Chọn sản phẩm đã mua & sử dụng *',
           buyerVerifyLabel: 'Email người mua hoặc Mã đơn hàng *',
           buyerVerifyHint: 'Tự động mở khóa sau khi bạn thanh toán sản phẩm qua Giỏ hàng hoặc nằm trong danh sách khách đã mua.',
           productReviewContentLabel: 'Trải nghiệm thực tế khi sử dụng sản phẩm *',
-          memTitle: 'Khu Vực Thành Viên',
-          memSubtitle: 'Tự cập nhật thông tin tài khoản, hạng thành viên, API Key và ghi chú cá nhân.',
-          memNameLabel: 'Tên hiển thị thành viên',
-          memTierLabel: 'Hạng thành viên',
-          memEmailLabel: 'Email liên hệ',
-          memApiLabel: 'Mã API Key cá nhân',
-          memNotesLabel: 'Ghi chú chiến lược đầu tư',
           btnSaveChanges: 'Lưu thông tin',
           btnCancel: 'Hủy',
           btnPlotChart: 'Vẽ biểu đồ',
@@ -1318,7 +1497,7 @@
           compBodyLabel: 'Nội dung chi tiết',
           cartTitle: 'Giỏ Hàng BaHaiInvest®',
           cartTotal: 'Tổng cộng:',
-          cartCheckout: 'Xác Nhận Thanh Toán',
+          cartCheckout: 'Xác Nhận Thanh Toán & Kích Hoạt Gói',
           btnSignalScoring: 'ĐIỂM TÍN HIỆU THỊ TRƯỜNG',
           signalDesc: 'Tự nhập điểm tín hiệu và khuyến nghị hành động hiện tại của bạn:',
           chartTitleInput: 'Tên tiêu đề biểu đồ',
@@ -1335,20 +1514,44 @@
           navCompany: 'Company',
           compAbout: 'About Us',
           compMethod: 'Index Methodology',
-          compFaq: 'Frequently Asked Questions (FAQ)',
+          compFaq: 'FAQ',
           compContact: 'Contact Support',
-          userProfile: 'My Profile',
-          userSettings: 'Account Settings',
-          btnGoogleAuth: 'Sign in / Sign up with Google',
+          userMyPackages: 'My Purchased Packages',
+          btnGoogleAuth: 'Login / Register',
           btnFirebaseConfig: 'Configure Firebase Google OAuth',
-          btnSignOut: 'Sign out of Google',
-          adminWorkspaceBadge: 'Owner / Super Admin (zedbvlienminh@gmail.com)',
-          googleModalTitle: 'Sign In / Sign Up With Google',
-          firebaseRealHeading: '1. Live Google Sign-In (Firebase Authentication)',
-          firebaseRealDesc: 'Paste your firebaseConfig JSON from Firebase Console (with Google Sign-In enabled) to launch official Google OAuth popup.',
+          btnSignOut: 'Sign out of account',
+          adminWorkspaceBadge: 'Owner / Super Admin (Full Access)',
+          loginHeading: 'Login',
+          btnLoginSubmit: 'Login',
+          btnDirectGoogle: 'Sign in with Google',
+          forgotPassLink: 'Forgot password?',
+          chooseGoogleAccLabel: 'Choose your Google account:',
+          noAccountPrompt: "If you don't have an account yet please click",
+          clickHereWord: 'here',
+          toRegisterWord: 'to register.',
+          registerHeading: 'Create an Account',
+          btnRegisterSubmit: 'Register',
+          haveAccountPrompt: 'Already have an account? Click',
+          toLoginWord: 'to login.',
+          forgotHeading: 'Reset Password',
+          btnResetPassSubmit: 'Reset Password',
+          backToLoginLink: '← Back to Login',
+          googleModalTitle: 'Login / Register',
+          oneClickChooseHeading: 'Click once on an account to sign in immediately:',
+          addAnotherGmailHeading: 'Or sign in with another Email address:',
+          firebaseRealHeading: 'Official Google OAuth Config (Firebase)',
+          firebaseRealDesc: 'Paste your firebaseConfig JSON from Firebase Console to launch the 1-click Google account popup.',
           btnSaveConfigGoogle: 'Save Config & Open Google Sign-In',
-          quickGoogleHeading: '2. Or instant Google session (No setup needed)',
-          btnContinueWithGoogle: 'Continue with this Gmail account',
+          btnContinueWithGoogle: 'Sign in immediately with this Email',
+          memberGateTitle: 'Exclusive Area For Customers Who Purchased Products',
+          btnGoToShop: 'Go to Store',
+          btnBuyMorePackages: 'Buy More Packages',
+          myPurchasedPackagesHeading: 'Your Purchased & Activated Product Packages',
+          adminOrdersRegistryTitle: 'Purchased Customers Registry (Email & Phone Number)',
+          adminOrdersRegistryDesc: 'Only Emails listed below can access the Member Area and view strictly the packages they purchased.',
+          cartCustomerInfoTitle: 'Customer Delivery Info (Required)',
+          cartBuyerEmailLabel: 'Email to access package *',
+          cartBuyerPhoneLabel: 'Contact Phone Number *',
           btnManageAdminTeam: 'Manage & Add Admins',
           adminRolesModalTitle: 'Manage Admin Members & Permission Tiers',
           roleLvl1Title: 'Admin Level 1 (Vlog / Blog Only)',
@@ -1356,15 +1559,14 @@
           roleLvl2Title: 'Admin Level 2 (Shop & Vlog)',
           roleLvl2Desc: 'Allowed to edit, add, and delete products in Shop and posts in Blog / Vlog.',
           adminStaffNameLabel: 'Member Name *',
-          adminStaffEmailLabel: 'Google Email *',
+          adminStaffEmailLabel: 'Login Email *',
           adminStaffLevelLabel: 'Admin Tier *',
           optLevel1: 'Level 1 — Publish & Delete Vlog/Blog Only',
           optLevel2: 'Level 2 — Edit Shop & Vlog/Blog',
           btnAddAdminMember: 'Add Admin Member',
           adminTeamListTitle: 'Current Admin Team:',
           editProductTitle: 'Edit Store Product',
-          selfEditBadge: 'Self-Editable Workspace',
-          selfEditHint: 'Enter or edit any section freely — saves automatically in your browser.',
+          selfEditHint: 'Full management & editing control across all sections.',
           btnExportJson: 'Export JSON',
           btnImportJson: 'Import JSON',
           btnClearAll: 'Clear All Data',
@@ -1395,7 +1597,7 @@
           btnAddComponent: '+ Add Component Asset',
           autoSaveLabel: 'Auto-saves as you type',
           shopTitle: 'Service Packages & Products Store',
-          shopSubtitle: 'Add your own products, signal packages, or courses. Buyers automatically unlock product review permissions.',
+          shopSubtitle: 'Add your own products, signal packages, or courses. Buyers automatically unlock package viewing and product review permissions.',
           btnAddProduct: '+ Add New Product',
           blogTitle: 'Video & Market Research Blog',
           blogSubtitle: 'Publish YouTube videos (16:9), YouTube Shorts (9:16), Facebook Videos / Reels, or written articles.',
@@ -1416,39 +1618,30 @@
           postCatLabel: 'Category / Tag',
           postBodyLabel: 'Analysis Notes / Description',
           testTitle: 'Client & Product Reviews',
-          testSubtitle: 'Two independent sections: Part 1 personal reviews (my verified clients only) and Part 2 product reviews (verified buyers & users).',
+          testSubtitle: 'Two independent sections: Part 1 reviews about Ba Hai & Allies (verified clients of Ba Hai & Allies only) and Part 2 product reviews (verified buyers & users).',
           btnManageClients: 'Admin: Manage Authorized Clients',
           part1Badge: 'PART 1',
-          part1Title: 'Reviews About Me (My Verified Clients Only)',
-          part1Desc: 'Only clients whose Email or Client ID is registered in the verified client list can submit a review about me.',
-          btnWritePersonalReview: '+ Review About Me',
+          part1Title: 'Reviews About Ba Hai & Allies (Verified Clients of Ba Hai & Allies Only)',
+          part1Desc: 'Only clients whose Email or Client ID is registered in the verified client list can submit a review about Ba Hai & Allies.',
+          btnWritePersonalReview: '+ Review About Ba Hai & Allies',
           part2Badge: 'PART 2',
           part2Title: 'Product Reviews (Customers Who Bought & Used)',
           part2Desc: 'Customers select their purchased Store product (verified via buyer Email or Order ID) to rate and share usage experience.',
           btnWriteProductReview: '+ Review Purchased Product',
           filterByProductLabel: 'Filter by product:',
-          cartBuyerEmailLabel: 'Buyer Email (unlocks product review permission):',
           manageClientsHint: 'Add your clients’ Email or Client ID below. Only registered clients (or verified buyers) can submit reviews in Part 1.',
           btnAddClient: 'Authorize',
-          verifiedClientsListTitle: 'Authorized Client List:',
           personalVerifyNotice: 'Verification required: Enter your authorized Email or Client ID.',
           clientVerifyInputLabel: 'Authorized Email or Client ID *',
           clientDisplayNameLabel: 'Display Name *',
           clientRoleLabel: 'Role / Sector',
           ratingStarsLabel: 'Rating (1 - 5 Stars) *',
-          reviewContentLabel: 'Your Review About Me *',
+          reviewContentLabel: 'Your Review About Ba Hai & Allies *',
           btnSubmitReview: 'Submit Review',
           selectProductLabel: 'Select Purchased & Used Product *',
           buyerVerifyLabel: 'Buyer Email or Order ID *',
           buyerVerifyHint: 'Automatically unlocked after Cart checkout or matching an authorized buyer record.',
           productReviewContentLabel: 'Real Usage Experience With This Product *',
-          memTitle: "Member's Area",
-          memSubtitle: 'Update your account details, membership tier, API Key, and personal notes.',
-          memNameLabel: 'Member Display Name',
-          memTierLabel: 'Membership Tier',
-          memEmailLabel: 'Contact Email',
-          memApiLabel: 'Personal API Key',
-          memNotesLabel: 'Investment Strategy Notes',
           btnSaveChanges: 'Save Changes',
           btnCancel: 'Cancel',
           btnPlotChart: 'Plot Chart',
@@ -1457,7 +1650,7 @@
           compBodyLabel: 'Detailed Content',
           cartTitle: 'BaHaiInvest® Cart',
           cartTotal: 'Total:',
-          cartCheckout: 'Confirm Checkout',
+          cartCheckout: 'Confirm Checkout & Activate Package',
           btnSignalScoring: 'MARKET SIGNAL SCORING',
           signalDesc: 'Enter your current market signal score and recommended action:',
           chartTitleInput: 'Chart Title',
@@ -1486,7 +1679,7 @@
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           box.classList.add('hidden');
-        }, 2800);
+        }, 3200);
       }
 
       function openModal(id) {
@@ -1502,6 +1695,109 @@
       function closeAllDropdowns() {
         document.getElementById('company-menu')?.classList.add('hidden');
         document.getElementById('user-menu')?.classList.add('hidden');
+      }
+
+      // NAVIGATION & COMPANY SECTION
+      function navigateTo(route) {
+        currentRoute = route || 'indexes';
+        document.querySelectorAll('.page-view').forEach(function (v) {
+          v.classList.add('hidden');
+        });
+        const targetView = document.getElementById('view-' + currentRoute);
+        if (targetView) targetView.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-top-link').forEach(function (link) {
+          link.classList.remove('text-[#0066cc]', 'font-semibold', 'border-[#0066cc]');
+          link.classList.add('border-transparent');
+        });
+        const activeLink = document.getElementById('nav-link-' + currentRoute);
+        if (activeLink) {
+          activeLink.classList.add('text-[#0066cc]', 'font-semibold', 'border-[#0066cc]');
+          activeLink.classList.remove('border-transparent');
+        }
+
+        closeAllDropdowns();
+        if (currentRoute === 'indexes') {
+          requestAnimationFrame(drawMainChart);
+        } else if (currentRoute === 'member') {
+          loadMemberForm();
+        } else if (currentRoute === 'company') {
+          openCompanySection(currentCompanyTab);
+        }
+      }
+
+      function openCompanySection(tabKey) {
+        currentCompanyTab = tabKey || 'about';
+        if (currentRoute !== 'company') {
+          navigateTo('company');
+          return;
+        }
+        const labelMap = {
+          about: t('compAbout'),
+          methodology: t('compMethod'),
+          faq: t('compFaq'),
+          contact: t('compContact')
+        };
+        const headingEl = document.getElementById('company-page-heading');
+        if (headingEl) headingEl.textContent = labelMap[currentCompanyTab] || t('compAbout');
+
+        const sectionData = (appState.company && appState.company[currentCompanyTab]) || { title: '', body: '' };
+        const dispTitle = document.getElementById('company-display-title');
+        const dispBody = document.getElementById('company-display-body');
+        if (dispTitle) dispTitle.textContent = sectionData.title || (labelMap[currentCompanyTab] + ' — BaHaiInvest®');
+        if (dispBody) {
+          dispBody.textContent = sectionData.body || (currentLang === 'vi'
+            ? 'Nội dung mục này đang được cập nhật bởi quản trị viên BaHaiInvest®.'
+            : 'Content for this section is being updated by BaHaiInvest® administrators.');
+        }
+
+        const inTitle = document.getElementById('company-input-title');
+        const inBody = document.getElementById('company-input-body');
+        if (inTitle) inTitle.value = sectionData.title || '';
+        if (inBody) inBody.value = sectionData.body || '';
+        closeAllDropdowns();
+      }
+
+      function renderAdminTeamList() {
+        const listEl = document.getElementById('admin-team-list');
+        if (!listEl) return;
+        const staff = appState.adminMembers || [];
+        if (staff.length === 0) {
+          listEl.innerHTML = '<div class="px-3 py-3 text-center text-gray-400 text-[11px]">' +
+            (currentLang === 'vi' ? 'Chưa thêm quản trị viên phụ nào.' : 'No additional admin members added yet.') +
+          '</div>';
+          return;
+        }
+        listEl.innerHTML = staff.map(function (m) {
+          return '<div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 bg-white hover:bg-slate-50">' +
+            '<div>' +
+              '<div class="font-bold text-gray-900">' + escapeHtml(m.name) + '</div>' +
+              '<div class="text-[11px] text-gray-500 font-mono">' + escapeHtml(m.email) + '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<select data-change-admin-level="' + m.id + '" class="border border-[#e5e8ec] rounded px-2 py-1 text-[11px] bg-white">' +
+                '<option value="1"' + (Number(m.level) === 1 ? ' selected' : '') + '>Cấp 1 (Vlog)</option>' +
+                '<option value="2"' + (Number(m.level) === 2 ? ' selected' : '') + '>Cấp 2 (Shop & Vlog)</option>' +
+              '</select>' +
+              '<button type="button" data-delete-admin-member="' + m.id + '" class="text-gray-400 hover:text-[#ef5350] p-1 cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderAllViews() {
+        updateAuthUI();
+        renderPortfolioTable();
+        drawMainChart();
+        renderComponentsTable();
+        renderShopProducts();
+        updateCartUI();
+        renderBlogPosts();
+        renderTestimonials();
+        loadMemberForm();
+        if (currentRoute === 'company') {
+          openCompanySection(currentCompanyTab);
+        }
       }
 
       // LANGUAGE
@@ -1525,36 +1821,55 @@
 
         const taglineEl = document.getElementById('editable-tagline');
         if (taglineEl) taglineEl.innerText = appState.tagline[lang] || '';
+        const loginIdInput = document.getElementById('login-identifier');
+        const loginPassInput = document.getElementById('login-password');
+        if (loginIdInput) loginIdInput.placeholder = lang === 'vi' ? 'Email hoặc Tên đăng nhập' : 'Email or Username';
+        if (loginPassInput) loginPassInput.placeholder = lang === 'vi' ? 'Mật khẩu' : 'Password';
         renderAllViews();
       }
 
-      // NAVIGATION
-      function navigateTo(route) {
-        currentRoute = route;
-        document.querySelectorAll('.page-view').forEach(function (el) {
-          el.classList.add('hidden');
-        });
-        const target = document.getElementById('view-' + route);
-        if (target) target.classList.remove('hidden');
-
-        document.querySelectorAll('.nav-top-link').forEach(function (link) {
-          link.classList.remove('text-[#0066cc]', 'font-semibold', 'border-[#0066cc]');
-          link.classList.add('border-transparent');
-        });
-        const activeLink = document.getElementById('nav-link-' + route);
-        if (activeLink) {
-          activeLink.classList.add('text-[#0066cc]', 'font-semibold', 'border-[#0066cc]');
-          activeLink.classList.remove('border-transparent');
+      async function executeDirectGoogleOAuth() {
+        const auth = firebaseAuthInstance || initFirebaseAuthIfConfigured();
+        if (auth) {
+          try {
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
+            const result = await signInWithPopup(auth, provider);
+            const u = result.user;
+            applyGoogleUserProfile({
+              uid: u.uid,
+              name: u.displayName || u.email.split('@')[0],
+              email: u.email || '',
+              photoURL: u.photoURL || buildInitialsAvatarUrl(u.displayName || u.email),
+              provider: 'firebase-google'
+            }, true);
+            closeModal('google-auth-modal');
+            closeAllDropdowns();
+            return;
+          } catch (err) {
+            showToast((currentLang === 'vi' ? 'Lỗi Google OAuth: ' : 'Google OAuth error: ') + (err.message || 'Popup closed'));
+            return;
+          }
         }
+        renderOneClickGoogleAccounts();
+        const chooser = document.getElementById('direct-google-chooser-box');
+        if (chooser) chooser.classList.remove('hidden');
+      }
 
-        closeAllDropdowns();
-        if (route === 'indexes') {
-          requestAnimationFrame(drawMainChart);
-        } else if (route === 'member') {
-          loadMemberForm();
-        } else if (route === 'company') {
-          openCompanySection(currentCompanyTab);
-        }
+      function switchAuthModalView(viewName) {
+        ['login', 'register', 'forgot'].forEach(function (v) {
+          const el = document.getElementById('auth-view-' + v);
+          if (el) el.classList.toggle('hidden', v !== viewName);
+        });
+      }
+
+      function openAuthModal(defaultView) {
+        const savedCfg = getSavedFirebaseConfig();
+        const ta = document.getElementById('firebase-config-textarea');
+        if (ta && savedCfg) ta.value = JSON.stringify(savedCfg, null, 2);
+        renderOneClickGoogleAccounts();
+        switchAuthModalView(defaultView || 'login');
+        openModal('google-auth-modal');
       }
 
       // 1. PORTFOLIOS & INDEXES
@@ -1873,7 +2188,7 @@
         }).join('');
       }
 
-      // 5. TESTIMONIALS (PART 1: ABOUT ME & PART 2: PRODUCTS)
+      // 5. TESTIMONIALS (PART 1: ABOUT BA HAI & ALLIES & PART 2: PRODUCTS)
       function renderStarsHtml(count) {
         const n = Math.max(1, Math.min(5, Number(count) || 5));
         let html = '';
@@ -1950,8 +2265,8 @@
           if (pList.length === 0) {
             pGrid.innerHTML = '<div class="md:col-span-3 border border-dashed border-gray-300 rounded-md p-8 text-center text-gray-400 text-xs">' +
               (currentLang === 'vi'
-                ? 'Chưa có đánh giá về tôi. Hãy cấp quyền cho khách hàng của bạn hoặc nhấn "+ Viết đánh giá về tôi".'
-                : 'No personal reviews yet. Authorize your clients or click "+ Review About Me".') +
+                ? 'Chưa có đánh giá về Bá Hải & Allies. Hãy cấp quyền cho khách hàng của bạn hoặc nhấn "+ Viết đánh giá về Bá Hải & Allies".'
+                : 'No reviews about Ba Hai & Allies yet. Authorize your clients or click "+ Review About Ba Hai & Allies".') +
             '</div>';
           } else {
             pGrid.innerHTML = pList.map(function (r) {
@@ -2035,7 +2350,7 @@
         }
       }
 
-      // 6. MEMBER, GOOGLE AUTH & COMPANY
+      // 6. MEMBER, AUTH & COMPANY
       function getSavedFirebaseConfig() {
         try {
           if (typeof __firebase_config !== 'undefined' && __firebase_config) {
@@ -2080,6 +2395,22 @@
         appState.googleUser = userObj;
         const role = getUserRole();
         if (userObj) {
+          if (!appState.savedGoogleAccounts) appState.savedGoogleAccounts = [];
+          const cleanMail = String(userObj.email || '').trim().toLowerCase();
+          const existingAcc = appState.savedGoogleAccounts.find(function (a) {
+            return String(a.email || '').trim().toLowerCase() === cleanMail;
+          });
+          if (existingAcc) {
+            existingAcc.name = userObj.name || existingAcc.name;
+            if (userObj.photoURL) existingAcc.photoURL = userObj.photoURL;
+          } else if (cleanMail) {
+            appState.savedGoogleAccounts.unshift({
+              name: userObj.name || cleanMail.split('@')[0],
+              email: cleanMail,
+              photoURL: userObj.photoURL || ''
+            });
+          }
+
           if (!appState.member.name) appState.member.name = userObj.name;
           if (!appState.member.email) appState.member.email = userObj.email;
           if (role === 'owner') {
@@ -2095,7 +2426,7 @@
               ? 'Quản trị viên Cấp 1 (Vlog / Blog)'
               : 'Admin Level 1 (Vlog / Blog)';
           } else if (!appState.member.tier) {
-            appState.member.tier = currentLang === 'vi' ? 'Thành viên Google Đã Xác Thực' : 'Verified Google Member';
+            appState.member.tier = currentLang === 'vi' ? 'Thành viên Đã Xác Thực' : 'Verified Member';
           }
         }
         saveState();
@@ -2103,8 +2434,8 @@
         if (notify && userObj) {
           if (role === 'owner') {
             showToast(currentLang === 'vi'
-              ? 'Chào mừng Chủ sở hữu ' + userObj.email + '! Đã mở khóa toàn bộ quyền quản lý & phân quyền thành viên.'
-              : 'Welcome Owner ' + userObj.email + '! Full management & team role controls unlocked.');
+              ? 'Chào mừng Quản trị viên tối cao ' + userObj.email + '! Đã mở khóa toàn bộ quyền quản lý & phân quyền thành viên.'
+              : 'Welcome Super Admin ' + userObj.email + '! Full management & team role controls unlocked.');
           } else if (role === 'admin2') {
             showToast(currentLang === 'vi'
               ? 'Đăng nhập với quyền Quản trị viên Cấp 2 (Sửa Cửa hàng & Vlog/Blog).'
@@ -2115,39 +2446,33 @@
               : 'Signed in as Admin Level 1 (Publish & Delete Vlog/Blog).');
           } else {
             showToast(currentLang === 'vi'
-              ? 'Đã đăng nhập Google: ' + userObj.name + ' (' + userObj.email + ')'
-              : 'Signed in with Google: ' + userObj.name + ' (' + userObj.email + ')');
+              ? 'Đã đăng nhập: ' + userObj.name + ' (' + userObj.email + ')'
+              : 'Signed in: ' + userObj.name + ' (' + userObj.email + ')');
           }
         }
       }
 
-      async function triggerGoogleSignIn() {
-        const auth = firebaseAuthInstance || initFirebaseAuthIfConfigured();
-        if (auth) {
-          try {
-            const provider = new GoogleAuthProvider();
-            provider.setCustomParameters({ prompt: 'select_account' });
-            const result = await signInWithPopup(auth, provider);
-            const u = result.user;
-            applyGoogleUserProfile({
-              uid: u.uid,
-              name: u.displayName || u.email.split('@')[0],
-              email: u.email || '',
-              photoURL: u.photoURL || buildInitialsAvatarUrl(u.displayName || u.email),
-              provider: 'firebase-google'
-            }, true);
-            closeModal('google-auth-modal');
-            closeAllDropdowns();
-            return;
-          } catch (err) {
-            showToast((currentLang === 'vi' ? 'Lỗi Google OAuth: ' : 'Google OAuth error: ') + (err.message || 'Popup closed'));
-            return;
-          }
-        }
-        const savedCfg = getSavedFirebaseConfig();
-        const ta = document.getElementById('firebase-config-textarea');
-        if (ta && savedCfg) ta.value = JSON.stringify(savedCfg, null, 2);
-        openModal('google-auth-modal');
+      function renderOneClickGoogleAccounts() {
+        const listEl = document.getElementById('one-click-google-accounts-list');
+        if (!listEl) return;
+        const accounts = appState.savedGoogleAccounts || [];
+        listEl.innerHTML = accounts.map(function (acc, idx) {
+          const avatar = acc.photoURL || buildInitialsAvatarUrl(acc.name);
+          const isOwnerAcc = isSuperAdminEmail(acc.email);
+          return '<button type="button" data-oneclick-google-idx="' + idx + '" class="w-full flex items-center justify-between gap-2.5 px-3 py-2.5 bg-white hover:bg-blue-50/70 text-left transition cursor-pointer">' +
+            '<div class="flex items-center gap-2.5 min-w-0">' +
+              '<img src="' + escapeHtml(avatar) + '" alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-gray-200 shrink-0" />' +
+              '<div class="min-w-0">' +
+                '<div class="font-bold text-gray-900 truncate flex items-center gap-1.5">' +
+                  '<span>' + escapeHtml(acc.name) + '</span>' +
+                  (isOwnerAcc ? '<span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 text-[9.5px] font-bold">SUPER ADMIN</span>' : '') +
+                '</div>' +
+                '<div class="text-[11px] text-gray-500 truncate">' + escapeHtml(acc.email) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="text-[11px] font-semibold text-[#0066cc] shrink-0"><i class="fa-solid fa-arrow-right-to-bracket"></i></span>' +
+          '</button>';
+        }).join('');
       }
 
       async function triggerGoogleSignOut() {
@@ -2161,7 +2486,7 @@
         updateAuthUI();
         loadMemberForm();
         closeAllDropdowns();
-        showToast(currentLang === 'vi' ? 'Đã đăng xuất khỏi tài khoản Google.' : 'Signed out of Google account.');
+        showToast(currentLang === 'vi' ? 'Đã đăng xuất khỏi tài khoản.' : 'Signed out of account.');
       }
 
       function updateAuthUI() {
@@ -2173,18 +2498,16 @@
         const navShortName = document.getElementById('nav-user-short-name');
         const navAdminPill = document.getElementById('nav-admin-pill');
         const adminStrip = document.getElementById('admin-utility-strip');
+        const adminActiveEmailBadge = document.getElementById('admin-active-email-badge');
         const taglineEl = document.getElementById('editable-tagline');
         const dropAvatar = document.getElementById('dropdown-user-avatar');
         const dropPlaceholder = document.getElementById('dropdown-user-placeholder');
         const dropEmail = document.getElementById('dropdown-user-email');
         const loggedOutBox = document.getElementById('auth-logged-out-actions');
         const loggedInBox = document.getElementById('auth-logged-in-actions');
-        const memAvatar = document.getElementById('member-page-avatar');
-        const memBadge = document.getElementById('member-google-badge');
-        const memLoginBtn = document.getElementById('btn-member-google-login');
         const cartEmailInput = document.getElementById('cart-buyer-email');
+        const cartPhoneInput = document.getElementById('cart-buyer-phone');
 
-        // Toggle Role-based controls & editable tagline
         if (navAdminPill) {
           if (role === 'owner') {
             navAdminPill.textContent = 'ADMIN';
@@ -2202,6 +2525,9 @@
         if (adminStrip) {
           adminStrip.classList.toggle('hidden', !adminActive);
           adminStrip.classList.toggle('flex', adminActive);
+        }
+        if (adminActiveEmailBadge && gUser && adminActive) {
+          adminActiveEmailBadge.textContent = (currentLang === 'vi' ? 'Quản trị viên tối cao (' : 'Owner / Super Admin (') + gUser.email + ')';
         }
         if (taglineEl) taglineEl.setAttribute('contenteditable', adminActive ? 'true' : 'false');
         document.querySelectorAll('.admin-only-control').forEach(function (el) {
@@ -2224,124 +2550,304 @@
           if (dropEmail) dropEmail.textContent = gUser.email;
           if (loggedOutBox) loggedOutBox.classList.add('hidden');
           if (loggedInBox) loggedInBox.classList.remove('hidden');
-          if (memAvatar) { memAvatar.src = avatarSrc; memAvatar.classList.remove('hidden'); }
-          if (memBadge) memBadge.classList.remove('hidden');
-          if (memLoginBtn) memLoginBtn.classList.add('hidden');
           if (cartEmailInput && !cartEmailInput.value) cartEmailInput.value = gUser.email;
+          if (cartPhoneInput && !cartPhoneInput.value) {
+            const prevOrder = (appState.purchasedOrders || []).find(function (o) {
+              return String(o.buyerEmail || '').trim().toLowerCase() === String(gUser.email || '').trim().toLowerCase() && o.buyerPhone;
+            });
+            if (prevOrder) cartPhoneInput.value = prevOrder.buyerPhone;
+          }
         } else {
           if (navAvatar) navAvatar.classList.add('hidden');
           if (navIcon) navIcon.classList.remove('hidden');
           if (navShortName) navShortName.classList.add('hidden');
           if (dropAvatar) dropAvatar.classList.add('hidden');
           if (dropPlaceholder) dropPlaceholder.classList.remove('hidden');
-          if (dropEmail) dropEmail.textContent = currentLang === 'vi' ? 'Chưa đăng nhập Google' : 'Not signed in with Google';
+          if (dropEmail) dropEmail.textContent = currentLang === 'vi' ? 'Chưa đăng nhập' : 'Not signed in';
           if (loggedOutBox) loggedOutBox.classList.remove('hidden');
           if (loggedInBox) loggedInBox.classList.add('hidden');
-          if (memAvatar) memAvatar.classList.add('hidden');
-          if (memBadge) memBadge.classList.add('hidden');
-          if (memLoginBtn) memLoginBtn.classList.remove('hidden');
         }
       }
 
       function loadMemberForm() {
-        const m = appState.member || {};
         const gUser = appState.googleUser;
         const role = getUserRole();
-        document.getElementById('mem-input-name').value = m.name || (gUser ? gUser.name : '');
-        document.getElementById('mem-input-tier').value = m.tier || '';
-        document.getElementById('mem-input-email').value = m.email || (gUser ? gUser.email : '');
-        document.getElementById('mem-input-api').value = m.apiKey || '';
-        document.getElementById('mem-input-notes').value = m.notes || '';
-        document.getElementById('dropdown-user-name').textContent = (gUser && gUser.name) || m.name || (currentLang === 'vi' ? 'Khách truy cập' : 'Guest Visitor');
-        if (role === 'owner') {
-          document.getElementById('dropdown-user-tier').textContent = currentLang === 'vi' ? 'Quản trị viên tối cao (Toàn quyền)' : 'Owner / Super Admin';
-        } else if (role === 'admin2') {
-          document.getElementById('dropdown-user-tier').textContent = currentLang === 'vi' ? 'Quản trị viên Cấp 2 (Cửa hàng & Vlog)' : 'Admin Level 2 (Shop & Vlog)';
-        } else if (role === 'admin1') {
-          document.getElementById('dropdown-user-tier').textContent = currentLang === 'vi' ? 'Quản trị viên Cấp 1 (Vlog / Blog)' : 'Admin Level 1 (Vlog / Blog)';
-        } else {
-          document.getElementById('dropdown-user-tier').textContent = m.tier || 'BaHaiInvest® Workspace';
-        }
-      }
+        const lockedGate = document.getElementById('member-locked-gate');
+        const unlockedContent = document.getElementById('member-unlocked-content');
+        const gateDesc = document.getElementById('member-gate-desc');
+        const gateGoogleBtn = document.getElementById('btn-member-gate-google');
 
-      function renderAdminTeamList() {
-        const listEl = document.getElementById('admin-team-list');
-        if (!listEl) return;
-        const team = appState.adminMembers || [];
-        if (team.length === 0) {
-          listEl.innerHTML = '<div class="p-4 text-center text-gray-400">' +
-            (currentLang === 'vi' ? 'Chưa thêm thành viên quản trị Cấp 1 hoặc Cấp 2 nào.' : 'No Level 1 or Level 2 admin members added yet.') +
-          '</div>';
+        const dropNameEl = document.getElementById('dropdown-user-name');
+        const dropTierEl = document.getElementById('dropdown-user-tier');
+        if (dropNameEl) dropNameEl.textContent = (gUser && gUser.name) || (currentLang === 'vi' ? 'Khách truy cập' : 'Guest Visitor');
+        if (dropTierEl) {
+          if (role === 'owner') {
+            dropTierEl.textContent = currentLang === 'vi' ? 'Quản trị viên tối cao (Toàn quyền)' : 'Owner / Super Admin';
+          } else if (role === 'admin2') {
+            dropTierEl.textContent = currentLang === 'vi' ? 'Quản trị viên Cấp 2 (Cửa hàng & Vlog)' : 'Admin Level 2 (Shop & Vlog)';
+          } else if (role === 'admin1') {
+            dropTierEl.textContent = currentLang === 'vi' ? 'Quản trị viên Cấp 1 (Vlog / Blog)' : 'Admin Level 1 (Vlog / Blog)';
+          } else if (gUser) {
+            dropTierEl.textContent = gUser.email;
+          } else {
+            dropTierEl.textContent = 'BaHaiInvest® Workspace';
+          }
+        }
+
+        if (!lockedGate || !unlockedContent) return;
+
+        if (!gUser || !gUser.email) {
+          lockedGate.classList.remove('hidden');
+          unlockedContent.classList.add('hidden');
+          if (gateGoogleBtn) gateGoogleBtn.classList.remove('hidden');
+          if (gateDesc) {
+            gateDesc.textContent = currentLang === 'vi'
+              ? 'Vui lòng đăng nhập bằng tài khoản của bạn. Chỉ những Email đã mua sản phẩm tại Cửa hàng mới được truy cập và xem đúng các gói đã mua.'
+              : 'Please sign in with your account. Only Emails that have purchased products in the Store can access and view their owned packages.';
+          }
           return;
         }
-        listEl.innerHTML = team.map(function (m) {
-          const isLvl2 = Number(m.level) === 2;
-          return '<div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 hover:bg-slate-50">' +
-            '<div>' +
-              '<div class="font-bold text-gray-900">' + escapeHtml(m.name) + '</div>' +
-              '<div class="text-[11px] text-gray-500 font-mono">' + escapeHtml(m.email) + '</div>' +
-            '</div>' +
-            '<div class="flex items-center gap-2">' +
-              '<select data-change-admin-level="' + m.id + '" class="border border-[#e5e8ec] rounded px-2 py-1 text-[11px] font-semibold bg-white ' + (isLvl2 ? 'text-[#26a69a]' : 'text-[#0066cc]') + '">' +
-                '<option value="1"' + (!isLvl2 ? ' selected' : '') + '>' + (currentLang === 'vi' ? 'Cấp 1 (Vlog/Blog)' : 'Level 1 (Vlog)') + '</option>' +
-                '<option value="2"' + (isLvl2 ? ' selected' : '') + '>' + (currentLang === 'vi' ? 'Cấp 2 (Shop & Vlog)' : 'Level 2 (Shop & Vlog)') + '</option>' +
-              '</select>' +
-              '<button type="button" data-delete-admin-member="' + m.id + '" class="text-gray-400 hover:text-[#ef5350] p-1 cursor-pointer" title="Xóa quyền"><i class="fa-solid fa-trash-can"></i></button>' +
-            '</div>' +
-          '</div>';
-        }).join('');
-      }
 
-      function openCompanySection(section) {
-        currentCompanyTab = section;
-        if (currentRoute !== 'company') {
-          navigateTo('company');
-          return;
-        }
-        document.querySelectorAll('.comp-pill').forEach(function (btn) {
-          btn.className = btn.id === 'comp-pill-' + section
-            ? 'company-sub-btn comp-pill px-4 py-2 rounded text-xs font-semibold bg-[#0066cc] text-white cursor-pointer'
-            : 'company-sub-btn comp-pill px-4 py-2 rounded text-xs font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer';
+        const userEmail = String(gUser.email).trim().toLowerCase();
+        const allOrders = appState.purchasedOrders || [];
+        const myOrders = allOrders.filter(function (o) {
+          return String(o.buyerEmail || '').trim().toLowerCase() === userEmail;
         });
-        const titleMap = { about: t('compAbout'), methodology: t('compMethod'), faq: t('compFaq'), contact: t('compContact') };
-        const headingEl = document.getElementById('company-page-heading');
-        const titleInput = document.getElementById('company-input-title');
-        const bodyInput = document.getElementById('company-input-body');
-        if (headingEl) headingEl.textContent = titleMap[section] || section;
-        const secData = (appState.company && appState.company[section]) || { title: '', body: '' };
-        if (titleInput) titleInput.value = secData.title || '';
-        if (bodyInput) bodyInput.value = secData.body || '';
-        const editable = isAdminUser();
-        if (titleInput) titleInput.readOnly = !editable;
-        if (bodyInput) bodyInput.readOnly = !editable;
+
+        if (role !== 'owner' && myOrders.length === 0) {
+          lockedGate.classList.remove('hidden');
+          unlockedContent.classList.add('hidden');
+          if (gateGoogleBtn) gateGoogleBtn.classList.add('hidden');
+          if (gateDesc) {
+            gateDesc.innerHTML = currentLang === 'vi'
+              ? 'Tài khoản <strong>' + escapeHtml(gUser.email) + '</strong> chưa mua sản phẩm nào tại Cửa hàng. Chỉ khách hàng đã mua sản phẩm mới có thể xem Khu vực thành viên.'
+              : 'Account <strong>' + escapeHtml(gUser.email) + '</strong> has not purchased any products yet. Only verified buyers can access the Member Area.';
+          }
+          return;
+        }
+
+        lockedGate.classList.add('hidden');
+        unlockedContent.classList.remove('hidden');
+
+        const avatarEl = document.getElementById('member-page-avatar');
+        if (avatarEl) avatarEl.src = gUser.photoURL || buildInitialsAvatarUrl(gUser.name);
+        const fullNameEl = document.getElementById('member-display-fullname');
+        if (fullNameEl) fullNameEl.textContent = gUser.name;
+        const emailBadgeEl = document.getElementById('member-verified-email-badge');
+        if (emailBadgeEl) emailBadgeEl.textContent = gUser.email;
+
+        const latestPhoneOrder = myOrders.find(function (o) { return o.buyerPhone; });
+        const phoneLineEl = document.getElementById('member-registered-phone-line');
+        if (phoneLineEl) {
+          phoneLineEl.textContent = (currentLang === 'vi' ? 'Số điện thoại đăng ký mua hàng: ' : 'Registered phone number: ') +
+            (latestPhoneOrder ? latestPhoneOrder.buyerPhone : (currentLang === 'vi' ? 'Chưa có đơn hàng cá nhân' : 'No personal orders yet'));
+        }
+
+        const ownedCountEl = document.getElementById('member-owned-count');
+        if (ownedCountEl) {
+          ownedCountEl.textContent = myOrders.length + (currentLang === 'vi' ? ' gói đã mua' : ' purchased packages');
+        }
+
+        const ownedGrid = document.getElementById('member-owned-packages-grid');
+        if (ownedGrid) {
+          if (myOrders.length === 0) {
+            ownedGrid.innerHTML = '<div class="md:col-span-3 border border-dashed border-gray-300 rounded-md p-8 text-center text-xs text-gray-400">' +
+              (currentLang === 'vi'
+                ? 'Email quản trị chưa có đơn hàng mua cá nhân nào. Xem danh sách toàn bộ khách hàng đã mua ở bảng bên dưới.'
+                : 'No personal orders for this admin email. View all customer orders in the registry table below.') +
+            '</div>';
+          } else {
+            ownedGrid.innerHTML = myOrders.map(function (ord) {
+              const prod = (appState.shopProducts || []).find(function (p) { return String(p.id) === String(ord.productId); });
+              return '<div class="border border-[#e5e8ec] rounded-md p-4 bg-[#fcfdfe] flex flex-col justify-between space-y-2.5">' +
+                '<div>' +
+                  '<div class="flex items-center justify-between gap-2 mb-1">' +
+                    '<span class="px-2 py-0.5 rounded bg-emerald-50 text-[#26a69a] border border-emerald-200 text-[10px] font-bold">ĐÃ KÍCH HOẠT</span>' +
+                    '<span class="text-[11px] font-mono text-gray-500">' + escapeHtml(ord.orderId) + '</span>' +
+                  '</div>' +
+                  '<h3 class="text-sm font-bold text-gray-900">' + escapeHtml(ord.productName) + '</h3>' +
+                  '<p class="text-xs text-gray-600 mt-1 leading-relaxed">' + escapeHtml((prod && prod.desc) || (currentLang === 'vi' ? 'Gói dịch vụ đã được kích hoạt cho tài khoản của bạn.' : 'Service package activated for your account.')) + '</p>' +
+                '</div>' +
+                '<div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500">' +
+                  '<span>' + (currentLang === 'vi' ? 'Ngày mua: ' : 'Purchased: ') + escapeHtml(ord.date || '') + '</span>' +
+                  '<span class="text-[#0066cc] font-semibold">SĐT: ' + escapeHtml(ord.buyerPhone || '--') + '</span>' +
+                '</div>' +
+              '</div>';
+            }).join('');
+          }
+        }
+
+        // Super Admin Customer Orders Table
+        const adminOrdersBody = document.getElementById('admin-orders-table-body');
+        if (adminOrdersBody) {
+          if (allOrders.length === 0) {
+            adminOrdersBody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-gray-400">' +
+              (currentLang === 'vi' ? 'Chưa có khách hàng nào đặt mua sản phẩm.' : 'No customer orders recorded yet.') +
+            '</td></tr>';
+          } else {
+            adminOrdersBody.innerHTML = allOrders.map(function (o, idx) {
+              return '<tr class="hover:bg-slate-50">' +
+                '<td class="py-2 px-3 font-mono font-semibold text-[#0066cc]">' + escapeHtml(o.orderId) + '</td>' +
+                '<td class="py-2 px-3 font-medium text-gray-900">' + escapeHtml(o.buyerEmail) + '</td>' +
+                '<td class="py-2 px-3 text-gray-700">' + escapeHtml(o.buyerPhone || '--') + '</td>' +
+                '<td class="py-2 px-3 font-semibold text-gray-800">' + escapeHtml(o.productName) + '</td>' +
+                '<td class="py-2 px-3 text-gray-500">' + escapeHtml(o.date || '') + '</td>' +
+                '<td class="py-2 px-3 text-center"><button type="button" data-delete-order="' + idx + '" class="text-gray-400 hover:text-[#ef5350] cursor-pointer"><i class="fa-solid fa-trash-can"></i></button></td>' +
+              '</tr>';
+            }).join('');
+          }
+        }
       }
 
-      function renderAllViews() {
-        renderPortfolioTable();
-        drawMainChart();
-        renderComponentsTable();
-        renderShopProducts();
-        renderBlogPosts();
-        renderTestimonials();
-        updateAuthUI();
-        loadMemberForm();
-        updateCartUI();
-      }
-
-      // GLOBAL EVENT DELEGATION (ZERO HANGING / SAFE)
+      // ==================== EVENT LISTENERS & INITIALIZATION ====================
       document.addEventListener('DOMContentLoaded', function () {
         initFirebaseAuthIfConfigured();
-        setLanguage('vi');
 
-        // Google Auth Buttons
-        document.getElementById('btn-google-signin')?.addEventListener('click', triggerGoogleSignIn);
-        document.getElementById('btn-member-google-login')?.addEventListener('click', triggerGoogleSignIn);
+        // Editable tagline persistence
+        document.getElementById('editable-tagline')?.addEventListener('blur', function () {
+          appState.tagline[currentLang] = this.innerText.trim();
+          saveState();
+        });
+
+        // Google / Account Auth Buttons
+        document.getElementById('btn-google-signin')?.addEventListener('click', function () { openAuthModal('login'); });
+        document.getElementById('btn-member-gate-google')?.addEventListener('click', function () { openAuthModal('login'); });
         document.getElementById('btn-google-signout')?.addEventListener('click', triggerGoogleSignOut);
         document.getElementById('btn-open-firebase-setup')?.addEventListener('click', function () {
-          const savedCfg = getSavedFirebaseConfig();
-          const ta = document.getElementById('firebase-config-textarea');
-          if (ta && savedCfg) ta.value = JSON.stringify(savedCfg, null, 2);
-          openModal('google-auth-modal');
+          openAuthModal('login');
+          executeDirectGoogleOAuth();
+        });
+
+        document.getElementById('btn-switch-to-register')?.addEventListener('click', function () { switchAuthModalView('register'); });
+        document.getElementById('btn-switch-to-login')?.addEventListener('click', function () { switchAuthModalView('login'); });
+        document.getElementById('btn-switch-forgot')?.addEventListener('click', function () { switchAuthModalView('forgot'); });
+        document.getElementById('btn-back-from-forgot')?.addEventListener('click', function () { switchAuthModalView('login'); });
+
+        document.getElementById('btn-direct-google-login')?.addEventListener('click', executeDirectGoogleOAuth);
+        document.getElementById('btn-register-google')?.addEventListener('click', executeDirectGoogleOAuth);
+        document.getElementById('btn-close-google-chooser')?.addEventListener('click', function () {
+          document.getElementById('direct-google-chooser-box')?.classList.add('hidden');
+        });
+
+        function updateLoginButtonState() {
+          const idVal = (document.getElementById('login-identifier')?.value || '').trim();
+          const pwVal = (document.getElementById('login-password')?.value || '').trim();
+          const btn = document.getElementById('btn-submit-login');
+          if (!btn) return;
+          if (idVal && pwVal) {
+            btn.className = 'px-5 py-2.5 rounded text-[13.5px] font-semibold bg-[#0066cc] hover:bg-[#0052a3] text-white transition cursor-pointer';
+          } else {
+            btn.className = 'px-5 py-2.5 rounded text-[13.5px] font-semibold bg-[#e5e7eb] text-gray-400 transition cursor-pointer';
+          }
+        }
+        document.getElementById('login-identifier')?.addEventListener('input', updateLoginButtonState);
+        document.getElementById('login-password')?.addEventListener('input', updateLoginButtonState);
+
+        document.getElementById('form-standard-login')?.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const identifier = document.getElementById('login-identifier').value.trim().toLowerCase();
+          const password = document.getElementById('login-password').value;
+          if (!identifier || !password) return;
+
+          const users = appState.registeredUsers || [];
+          const matched = users.find(function (u) {
+            return (u.email.toLowerCase() === identifier || u.username.toLowerCase() === identifier) && u.password === password;
+          });
+
+          if (!matched) {
+            showToast(currentLang === 'vi'
+              ? 'Email/Tên đăng nhập hoặc Mật khẩu chưa đúng (hoặc bạn chưa đăng ký).'
+              : 'Invalid Email/Username or Password (or account not registered yet).');
+            return;
+          }
+
+          applyGoogleUserProfile({
+            uid: matched.uid,
+            name: matched.username,
+            email: matched.email,
+            photoURL: buildInitialsAvatarUrl(matched.username),
+            provider: 'password-auth'
+          }, true);
+          this.reset();
+          updateLoginButtonState();
+          closeModal('google-auth-modal');
+          closeAllDropdowns();
+        });
+
+        document.getElementById('form-standard-register')?.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const username = document.getElementById('reg-username').value.trim();
+          const email = document.getElementById('reg-email').value.trim().toLowerCase();
+          const password = document.getElementById('reg-password').value;
+          const confirmPw = document.getElementById('reg-password-confirm').value;
+
+          if (password !== confirmPw) {
+            showToast(currentLang === 'vi' ? 'Mật khẩu nhập lại không khớp!' : 'Passwords do not match!');
+            return;
+          }
+
+          if (!appState.registeredUsers) appState.registeredUsers = [];
+          const exists = appState.registeredUsers.some(function (u) {
+            return u.email.toLowerCase() === email || u.username.toLowerCase() === username.toLowerCase();
+          });
+          if (exists) {
+            showToast(currentLang === 'vi' ? 'Email hoặc Tên đăng nhập này đã được đăng ký!' : 'Email or Username already registered!');
+            return;
+          }
+
+          const newUser = {
+            uid: 'usr-' + Date.now(),
+            username: username,
+            email: email,
+            password: password,
+            createdAt: new Date().toLocaleDateString('vi-VN')
+          };
+          appState.registeredUsers.push(newUser);
+          applyGoogleUserProfile({
+            uid: newUser.uid,
+            name: newUser.username,
+            email: newUser.email,
+            photoURL: buildInitialsAvatarUrl(newUser.username),
+            provider: 'password-auth'
+          }, true);
+          this.reset();
+          closeModal('google-auth-modal');
+          closeAllDropdowns();
+          showToast(currentLang === 'vi' ? 'Đăng ký thành công & đã tự động đăng nhập!' : 'Registered & signed in!');
+        });
+
+        document.getElementById('form-forgot-password')?.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const email = document.getElementById('forgot-email').value.trim().toLowerCase();
+          const newPw = document.getElementById('forgot-new-password').value;
+          const user = (appState.registeredUsers || []).find(function (u) { return u.email.toLowerCase() === email; });
+          if (!user) {
+            showToast(currentLang === 'vi' ? 'Không tìm thấy tài khoản với Email này.' : 'No account found with this Email.');
+            return;
+          }
+          user.password = newPw;
+          saveState();
+          this.reset();
+          switchAuthModalView('login');
+          showToast(currentLang === 'vi' ? 'Đã đặt lại mật khẩu thành công! Vui lòng đăng nhập.' : 'Password reset! Please login.');
+        });
+
+        document.getElementById('form-direct-google-email')?.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const email = document.getElementById('direct-google-email-input').value.trim().toLowerCase();
+          if (!email) return;
+          const name = email.split('@')[0];
+          applyGoogleUserProfile({
+            uid: 'acc-' + Date.now(),
+            name: name,
+            email: email,
+            photoURL: buildInitialsAvatarUrl(name),
+            provider: 'google-direct'
+          }, true);
+          this.reset();
+          document.getElementById('direct-google-chooser-box')?.classList.add('hidden');
+          closeModal('google-auth-modal');
+          closeAllDropdowns();
         });
 
         document.getElementById('btn-save-firebase-and-login')?.addEventListener('click', function () {
@@ -2354,27 +2860,10 @@
             }
             localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(parsed));
             initFirebaseAuthIfConfigured();
-            triggerGoogleSignIn();
+            executeDirectGoogleOAuth();
           } catch (err) {
             showToast(currentLang === 'vi' ? 'Định dạng JSON firebaseConfig không hợp lệ.' : 'Invalid firebaseConfig JSON.');
           }
-        });
-
-        document.getElementById('form-quick-google-login')?.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const name = document.getElementById('quick-google-name').value.trim();
-          const email = document.getElementById('quick-google-email').value.trim().toLowerCase();
-          if (!name || !email) return;
-          applyGoogleUserProfile({
-            uid: 'google-' + Date.now(),
-            name: name,
-            email: email,
-            photoURL: buildInitialsAvatarUrl(name),
-            provider: 'google-session'
-          }, true);
-          this.reset();
-          closeModal('google-auth-modal');
-          closeAllDropdowns();
         });
 
         // Language toggle
@@ -2413,25 +2902,50 @@
 
         document.getElementById('btn-checkout-cart')?.addEventListener('click', function () {
           if (cartItems.length === 0) return;
-          const buyerEmail = (document.getElementById('cart-buyer-email').value || appState.member.email || '').trim().toLowerCase();
+          const buyerEmail = (document.getElementById('cart-buyer-email').value || (appState.googleUser && appState.googleUser.email) || '').trim().toLowerCase();
+          const buyerPhone = (document.getElementById('cart-buyer-phone').value || '').trim();
+          if (!buyerEmail || !buyerEmail.includes('@')) {
+            showToast(currentLang === 'vi'
+              ? 'Vui lòng nhập Email để mở khóa gói trong Khu vực thành viên!'
+              : 'Please enter a valid Email to unlock your package in Member Area!');
+            document.getElementById('cart-buyer-email')?.focus();
+            return;
+          }
+          if (!buyerPhone) {
+            showToast(currentLang === 'vi'
+              ? 'Vui lòng nhập Số điện thoại liên hệ của khách hàng!'
+              : 'Please enter the customer phone number!');
+            document.getElementById('cart-buyer-phone')?.focus();
+            return;
+          }
           const orderId = 'ORD-' + String(Date.now()).slice(-6);
           cartItems.forEach(function (item) {
-            appState.purchasedOrders.push({
+            appState.purchasedOrders.unshift({
               orderId: orderId,
               productId: item.id,
               productName: item.name,
-              buyerEmail: buyerEmail || orderId.toLowerCase(),
+              buyerEmail: buyerEmail,
+              buyerPhone: buyerPhone,
               date: new Date().toLocaleDateString('vi-VN')
             });
           });
+          if (!appState.savedGoogleAccounts) appState.savedGoogleAccounts = [];
+          if (!appState.savedGoogleAccounts.some(function (a) { return String(a.email || '').toLowerCase() === buyerEmail; })) {
+            appState.savedGoogleAccounts.push({
+              name: buyerEmail.split('@')[0],
+              email: buyerEmail,
+              photoURL: ''
+            });
+          }
           saveState();
           cartItems = [];
           updateCartUI();
           closeCart();
+          loadMemberForm();
           renderTestimonials();
-          showToast(buyerEmail
-            ? (currentLang === 'vi' ? 'Thanh toán thành công (' + orderId + ')! Đã mở khóa quyền đánh giá sản phẩm cho ' + buyerEmail : 'Checkout confirmed (' + orderId + ')! Product reviews unlocked for ' + buyerEmail)
-            : (currentLang === 'vi' ? 'Thanh toán thành công! Mã đơn hàng: ' + orderId : 'Checkout confirmed! Order ID: ' + orderId));
+          showToast(currentLang === 'vi'
+            ? 'Thanh toán thành công (' + orderId + ')! Đã lưu Email ' + buyerEmail + ' & SĐT ' + buyerPhone + ' để xem gói trong Khu vực thành viên.'
+            : 'Checkout confirmed (' + orderId + ')! Saved ' + buyerEmail + ' & phone ' + buyerPhone + ' for Member Area access.');
         });
 
         // Portfolio sub-tabs
@@ -2619,8 +3133,8 @@
           const email = document.getElementById('admin-staff-email').value.trim().toLowerCase();
           const level = Number(document.getElementById('admin-staff-level').value) === 2 ? 2 : 1;
           if (!name || !email) return;
-          if (email === ADMIN_EMAIL) {
-            showToast(currentLang === 'vi' ? 'Email này đã là Chủ sở hữu tối cao.' : 'This email is already Owner.');
+          if (isSuperAdminEmail(email)) {
+            showToast(currentLang === 'vi' ? 'Email này đã là Quản trị viên tối cao (Toàn quyền).' : 'This email is already Super Admin.');
             return;
           }
           const existing = (appState.adminMembers || []).find(function (m) { return m.email.toLowerCase() === email; });
@@ -2708,8 +3222,8 @@
           const authRecord = isAuthorizedPersonalClient(identifier);
           if (!authRecord) {
             showToast(currentLang === 'vi'
-              ? 'Từ chối gửi: Email hoặc Mã khách hàng chưa nằm trong danh sách khách hàng của tôi!'
-              : 'Access denied: Email or Client ID is not in the authorized client list!');
+              ? 'Từ chối gửi: Email hoặc Mã khách hàng chưa nằm trong danh sách khách hàng của Bá Hải & Allies!'
+              : 'Access denied: Email or Client ID is not in Ba Hai & Allies\'s authorized client list!');
             return;
           }
           appState.personalReviews.unshift({
@@ -2769,32 +3283,12 @@
           }
         });
 
-        document.getElementById('btn-save-member')?.addEventListener('click', function () {
-          appState.member = {
-            name: document.getElementById('mem-input-name').value.trim(),
-            tier: document.getElementById('mem-input-tier').value.trim(),
-            email: document.getElementById('mem-input-email').value.trim(),
-            apiKey: document.getElementById('mem-input-api').value.trim(),
-            notes: document.getElementById('mem-input-notes').value.trim()
-          };
-          saveState();
-          loadMemberForm();
-          showToast(currentLang === 'vi' ? 'Đã lưu thông tin thành viên!' : 'Member profile saved!');
-        });
-
-        document.getElementById('btn-copy-api')?.addEventListener('click', function () {
-          const inp = document.getElementById('mem-input-api');
-          if (!inp || !inp.value) return;
-          inp.select();
-          document.execCommand('copy');
-          showToast(currentLang === 'vi' ? 'Đã sao chép API Key!' : 'API Key copied!');
-        });
-
         document.getElementById('btn-save-company')?.addEventListener('click', function () {
           if (!appState.company[currentCompanyTab]) appState.company[currentCompanyTab] = { title: '', body: '' };
           appState.company[currentCompanyTab].title = document.getElementById('company-input-title').value.trim();
           appState.company[currentCompanyTab].body = document.getElementById('company-input-body').value.trim();
           saveState();
+          openCompanySection(currentCompanyTab);
           showToast(currentLang === 'vi' ? 'Đã lưu nội dung trang công ty!' : 'Company page saved!');
         });
 
@@ -2853,13 +3347,40 @@
 
         // Delegated Click Handler for Dynamic & Static Buttons
         document.addEventListener('click', function (e) {
-          // Close dropdowns on outside click
           if (!e.target.closest('#company-dropdown-btn') && !e.target.closest('#company-menu') &&
               !e.target.closest('#user-dropdown-btn') && !e.target.closest('#user-menu')) {
             closeAllDropdowns();
           }
 
-          // Close modal when clicking backdrop or close button
+          const oneClickAccBtn = e.target.closest('[data-oneclick-google-idx]');
+          if (oneClickAccBtn) {
+            const idx = Number(oneClickAccBtn.getAttribute('data-oneclick-google-idx'));
+            const acc = (appState.savedGoogleAccounts || [])[idx];
+            if (acc) {
+              applyGoogleUserProfile({
+                uid: 'acc-' + acc.email,
+                name: acc.name,
+                email: acc.email,
+                photoURL: acc.photoURL || buildInitialsAvatarUrl(acc.name),
+                provider: 'email-1click'
+              }, true);
+              closeModal('google-auth-modal');
+              closeAllDropdowns();
+            }
+            return;
+          }
+
+          const delOrderBtn = e.target.closest('[data-delete-order]');
+          if (delOrderBtn && isAdminUser()) {
+            const idx = Number(delOrderBtn.getAttribute('data-delete-order'));
+            appState.purchasedOrders.splice(idx, 1);
+            saveState();
+            loadMemberForm();
+            renderTestimonials();
+            showToast(currentLang === 'vi' ? 'Đã xóa đơn hàng.' : 'Order deleted.');
+            return;
+          }
+
           if (e.target.classList.contains('modal-backdrop')) {
             e.target.classList.add('hidden');
             return;
@@ -2870,7 +3391,6 @@
             return;
           }
 
-          // Route navigation
           const navTrigger = e.target.closest('.nav-trigger');
           if (navTrigger) {
             e.preventDefault();
@@ -2878,14 +3398,12 @@
             return;
           }
 
-          // Company sub-sections
           const compBtn = e.target.closest('.company-sub-btn');
           if (compBtn) {
             openCompanySection(compBtn.getAttribute('data-company'));
             return;
           }
 
-          // Timeframe buttons
           const tfBtn = e.target.closest('.tf-btn');
           if (tfBtn) {
             currentTimeframe = tfBtn.getAttribute('data-tf');
@@ -2898,7 +3416,6 @@
             return;
           }
 
-          // Lower tabs
           const ltabBtn = e.target.closest('.lower-main-tab');
           if (ltabBtn) {
             currentLowerTab = ltabBtn.getAttribute('data-ltab');
@@ -2921,7 +3438,6 @@
             return;
           }
 
-          // Locked portfolio row
           if (e.target.closest('[data-locked-row]')) {
             showToast(currentLang === 'vi'
               ? 'Mục chỉ số này đang trong quá trình phát triển và chưa dùng được.'
@@ -2929,7 +3445,6 @@
             return;
           }
 
-          // Delete portfolio
           const delPort = e.target.closest('[data-delete-portfolio]');
           if (delPort) {
             const id = Number(delPort.getAttribute('data-delete-portfolio'));
@@ -2940,7 +3455,6 @@
             return;
           }
 
-          // Select portfolio
           const selPort = e.target.closest('[data-select-portfolio]');
           if (selPort) {
             const id = Number(selPort.getAttribute('data-select-portfolio'));
@@ -2955,7 +3469,6 @@
             return;
           }
 
-          // Delete component
           const delComp = e.target.closest('[data-delete-comp]');
           if (delComp) {
             appState.components.splice(Number(delComp.getAttribute('data-delete-comp')), 1);
@@ -2964,7 +3477,6 @@
             return;
           }
 
-          // Shop actions
           const addCartBtn = e.target.closest('[data-add-cart]');
           if (addCartBtn) {
             const item = appState.shopProducts[Number(addCartBtn.getAttribute('data-add-cart'))];
@@ -3004,7 +3516,6 @@
             return;
           }
 
-          // Blog filter & actions
           const bFilterBtn = e.target.closest('.blog-filter-btn');
           if (bFilterBtn) {
             currentBlogFilter = bFilterBtn.getAttribute('data-bfilter');
@@ -3053,7 +3564,6 @@
             return;
           }
 
-          // Testimonials actions
           const delClient = e.target.closest('[data-delete-client]');
           if (delClient) {
             const id = Number(delClient.getAttribute('data-delete-client'));
@@ -3097,6 +3607,8 @@
               String(countdownSeconds % 60).padStart(2, '0');
           }
         }, 1000);
+
+        setLanguage('vi');
       });
 
       window.addEventListener('resize', function () {
