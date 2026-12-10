@@ -1014,17 +1014,17 @@
           </div>
         </form>
 
-        <!-- Direct Google OAuth Info Box -->
-        <div id="direct-google-chooser-box" class="hidden border border-amber-200 rounded-md bg-amber-50/70 p-3.5 space-y-2.5 text-xs">
+        <!-- Real Device Google OAuth Notice Box -->
+        <div id="direct-google-chooser-box" class="hidden border border-amber-200 rounded-md bg-amber-50/70 p-3.5 space-y-2 text-xs">
           <div class="flex items-start justify-between gap-2">
             <div class="font-bold text-amber-900 flex items-center gap-1.5">
               <i class="fa-brands fa-google text-[#4285F4]"></i>
-              <span data-i18n="googleOAuthRequiredTitle">Yêu cầu kết nối Google OAuth thật để xác thực tài khoản Google trên máy</span>
+              <span data-i18n="googleOAuthRequiredTitle">Yêu cầu xác thực Google OAuth chính thức trên thiết bị</span>
             </div>
             <button type="button" id="btn-close-google-chooser" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
           </div>
           <p class="text-[11px] text-amber-800 leading-relaxed" data-i18n="googleOAuthRequiredDesc">
-            Để đảm bảo bảo mật và xác nhận đúng tài khoản Google trên thiết bị của người dùng, hệ thống chỉ chấp nhận xác thực qua cửa sổ Google OAuth chính thức (Firebase). Vui lòng dán mã firebaseConfig bên dưới 1 lần duy nhất để kích hoạt.
+            Hệ thống không cho phép nhập tay Gmail để tránh giả mạo. Vui lòng mở mục "Cấu hình Google OAuth chính thức (Firebase)" bên dưới và dán firebaseConfig để bật cửa sổ xác nhận tài khoản Google thật trên máy.
           </p>
         </div>
 
@@ -1094,7 +1094,7 @@
       </div>
 
       <!-- Collapsible Firebase Google OAuth Config (for live domain popup) -->
-      <details class="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-500">
+      <details id="firebase-config-details" class="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-500">
         <summary class="cursor-pointer font-medium text-gray-500 hover:text-[#0066cc] select-none">
           <i class="fa-solid fa-gear mr-1"></i><span data-i18n="firebaseRealHeading">Cấu hình Google OAuth chính thức (Firebase)</span>
         </summary>
@@ -1224,7 +1224,7 @@
       'use strict';
 
       const SUPER_ADMIN_EMAILS = ['zedbvlienminh@gmail.com', 'aisijsvxuxwksobx@proton.me'];
-      const STORAGE_KEY = 'bahaiinvest_workspace_v4';
+      const STORAGE_KEY = 'bahaiinvest_workspace_v5';
       const FIREBASE_CFG_KEY = 'bahaiinvest_firebase_cfg_v1';
       let firebaseAuthInstance = null;
       let currentLang = 'vi';
@@ -1270,6 +1270,20 @@
         return role === 'owner' || role === 'admin2';
       }
 
+      function ensureDefaultAdminAccounts(usersList) {
+        const list = Array.isArray(usersList) ? usersList.slice() : [];
+        const defaults = [
+          { uid: 'admin-owner-1', username: 'Bá Hải', email: 'zedbvlienminh@gmail.com', password: '123456', createdAt: 'System' },
+          { uid: 'admin-owner-2', username: 'Super Admin', email: 'aisijsvxuxwksobx@proton.me', password: '123456', createdAt: 'System' }
+        ];
+        defaults.forEach(function (def) {
+          if (!list.some(function (u) { return String(u.email || '').toLowerCase() === def.email; })) {
+            list.push(def);
+          }
+        });
+        return list;
+      }
+
       function createDefaultState() {
         return {
           tagline: {
@@ -1295,9 +1309,8 @@
           purchasedOrders: [],
           personalReviews: [],
           productReviews: [],
-          registeredUsers: [],
+          registeredUsers: ensureDefaultAdminAccounts([]),
           googleUser: null,
-          savedGoogleAccounts: [],
           member: { name: '', tier: '', email: '', apiKey: '', notes: '' },
           company: {
             about: { title: '', body: '' },
@@ -1311,7 +1324,7 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('bahaiinvest_workspace_v3');
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('bahaiinvest_workspace_v4');
           if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
           const base = createDefaultState();
@@ -1325,7 +1338,7 @@
             company: { ...base.company, ...(parsed.company || {}) },
             signal: { ...base.signal, ...(parsed.signal || {}) }
           };
-          if (!merged.savedGoogleAccounts) merged.savedGoogleAccounts = [];
+          merged.registeredUsers = ensureDefaultAdminAccounts(merged.registeredUsers);
           return merged;
         } catch (err) {
           return createDefaultState();
@@ -1354,12 +1367,11 @@
           compContact: 'Liên hệ hỗ trợ',
           userMyPackages: 'Gói đã mua của tôi',
           btnGoogleAuth: 'Đăng nhập / Đăng ký',
-          btnFirebaseConfig: 'Cấu hình Firebase Google OAuth',
+          btnDirectGoogle: 'Đăng nhập bằng Google',
           btnSignOut: 'Đăng xuất tài khoản',
           adminWorkspaceBadge: 'Quản trị viên tối cao (Toàn quyền)',
           loginHeading: 'Đăng nhập',
           btnLoginSubmit: 'Đăng nhập',
-          btnDirectGoogle: 'Đăng nhập bằng Google',
           forgotPassLink: 'Quên mật khẩu?',
           googleOAuthRequiredTitle: 'Yêu cầu xác thực Google OAuth chính thức trên thiết bị',
           googleOAuthRequiredDesc: 'Hệ thống không cho phép nhập tay Gmail để tránh giả mạo. Vui lòng mở mục "Cấu hình Google OAuth chính thức (Firebase)" bên dưới và dán firebaseConfig để bật cửa sổ xác nhận tài khoản Google thật trên máy.',
@@ -1373,13 +1385,8 @@
           forgotHeading: 'Khôi phục mật khẩu',
           btnResetPassSubmit: 'Đặt lại mật khẩu',
           backToLoginLink: '← Quay lại đăng nhập',
-          googleModalTitle: 'Đăng nhập / Đăng ký',
-          oneClickChooseHeading: 'Nhấp 1 lần vào tài khoản để đăng nhập ngay:',
-          addAnotherGmailHeading: 'Hoặc đăng nhập bằng địa chỉ Email khác:',
           firebaseRealHeading: 'Cấu hình Google OAuth chính thức (Firebase)',
-          firebaseRealDesc: 'Dán đối tượng firebaseConfig từ Firebase Console để bật cửa sổ chọn tài khoản Google tự động 1 chạm.',
           btnSaveConfigGoogle: 'Lưu cấu hình & Mở Google Sign-In',
-          btnContinueWithGoogle: 'Đăng nhập ngay với Email này',
           memberGateTitle: 'Khu Vực Dành Riêng Cho Khách Hàng Đã Mua Sản Phẩm',
           btnGoToShop: 'Đi tới Cửa hàng',
           btnBuyMorePackages: 'Mua thêm gói mới',
@@ -1508,12 +1515,11 @@
           compContact: 'Contact Support',
           userMyPackages: 'My Purchased Packages',
           btnGoogleAuth: 'Login / Register',
-          btnFirebaseConfig: 'Configure Firebase Google OAuth',
+          btnDirectGoogle: 'Sign in with Google',
           btnSignOut: 'Sign out of account',
           adminWorkspaceBadge: 'Owner / Super Admin (Full Access)',
           loginHeading: 'Login',
           btnLoginSubmit: 'Login',
-          btnDirectGoogle: 'Sign in with Google',
           forgotPassLink: 'Forgot password?',
           googleOAuthRequiredTitle: 'Official Device Google OAuth Verification Required',
           googleOAuthRequiredDesc: 'Manual Gmail typing is disabled for security. Please expand "Official Google OAuth Config (Firebase)" below and paste your firebaseConfig to enable real Google account verification.',
@@ -1527,13 +1533,8 @@
           forgotHeading: 'Reset Password',
           btnResetPassSubmit: 'Reset Password',
           backToLoginLink: '← Back to Login',
-          googleModalTitle: 'Login / Register',
-          oneClickChooseHeading: 'Click once on an account to sign in immediately:',
-          addAnotherGmailHeading: 'Or sign in with another Email address:',
           firebaseRealHeading: 'Official Google OAuth Config (Firebase)',
-          firebaseRealDesc: 'Paste your firebaseConfig JSON from Firebase Console to launch the 1-click Google account popup.',
           btnSaveConfigGoogle: 'Save Config & Open Google Sign-In',
-          btnContinueWithGoogle: 'Sign in immediately with this Email',
           memberGateTitle: 'Exclusive Area For Customers Who Purchased Products',
           btnGoToShop: 'Go to Store',
           btnBuyMorePackages: 'Buy More Packages',
@@ -1670,7 +1671,7 @@
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           box.classList.add('hidden');
-        }, 3200);
+        }, 3500);
       }
 
       function openModal(id) {
@@ -1848,7 +1849,7 @@
         }
         const chooser = document.getElementById('direct-google-chooser-box');
         if (chooser) chooser.classList.remove('hidden');
-        const detailsEl = chooser ? chooser.parentElement.parentElement.querySelector('details') : null;
+        const detailsEl = document.getElementById('firebase-config-details');
         if (detailsEl) detailsEl.open = true;
         showToast(currentLang === 'vi'
           ? 'Vui lòng dán cấu hình Firebase để xác nhận đúng tài khoản Google trên máy.'
@@ -2186,7 +2187,7 @@
         }).join('');
       }
 
-      // 5. TESTIMONIALS (PART 1: ABOUT BA HAI & ALLIES & PART 2: PRODUCTS)
+      // 5. TESTIMONIALS
       function renderStarsHtml(count) {
         const n = Math.max(1, Math.min(5, Number(count) || 5));
         let html = '';
@@ -2870,14 +2871,6 @@
               date: new Date().toLocaleDateString('vi-VN')
             });
           });
-          if (!appState.savedGoogleAccounts) appState.savedGoogleAccounts = [];
-          if (!appState.savedGoogleAccounts.some(function (a) { return String(a.email || '').toLowerCase() === buyerEmail; })) {
-            appState.savedGoogleAccounts.push({
-              name: buyerEmail.split('@')[0],
-              email: buyerEmail,
-              photoURL: ''
-            });
-          }
           saveState();
           cartItems = [];
           updateCartUI();
@@ -3263,6 +3256,7 @@
             try {
               const parsed = JSON.parse(ev.target.result);
               appState = Object.assign(createDefaultState(), parsed);
+              appState.registeredUsers = ensureDefaultAdminAccounts(appState.registeredUsers);
               saveState();
               setLanguage(currentLang);
               showToast(currentLang === 'vi' ? 'Đã nhập dữ liệu thành công!' : 'Data imported!');
