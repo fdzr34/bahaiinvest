@@ -1014,17 +1014,18 @@
           </div>
         </form>
 
-        <!-- Direct Google Account Quick Picker -->
-        <div id="direct-google-chooser-box" class="hidden border border-[#e5e8ec] rounded-md bg-[#f8fafc] p-3 space-y-2 text-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-gray-800"><i class="fa-brands fa-google text-[#4285F4] mr-1.5"></i><span data-i18n="chooseGoogleAccLabel">Chọn tài khoản Google của bạn:</span></span>
+        <!-- Direct Google OAuth Info Box -->
+        <div id="direct-google-chooser-box" class="hidden border border-amber-200 rounded-md bg-amber-50/70 p-3.5 space-y-2.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-amber-900 flex items-center gap-1.5">
+              <i class="fa-brands fa-google text-[#4285F4]"></i>
+              <span data-i18n="googleOAuthRequiredTitle">Yêu cầu kết nối Google OAuth thật để xác thực tài khoản Google trên máy</span>
+            </div>
             <button type="button" id="btn-close-google-chooser" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
           </div>
-          <div id="one-click-google-accounts-list" class="divide-y divide-gray-100 border border-[#e5e8ec] rounded bg-white overflow-hidden"></div>
-          <form id="form-direct-google-email" class="flex gap-1.5 pt-1">
-            <input id="direct-google-email-input" type="email" required placeholder="Nhập Gmail khác (vd: ban@gmail.com)..." class="flex-1 border border-[#d1d5db] rounded px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#0066cc]" />
-            <button type="submit" class="px-3 py-1.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-semibold rounded cursor-pointer">OK</button>
-          </form>
+          <p class="text-[11px] text-amber-800 leading-relaxed" data-i18n="googleOAuthRequiredDesc">
+            Để đảm bảo bảo mật và xác nhận đúng tài khoản Google trên thiết bị của người dùng, hệ thống chỉ chấp nhận xác thực qua cửa sổ Google OAuth chính thức (Firebase). Vui lòng dán mã firebaseConfig bên dưới 1 lần duy nhất để kích hoạt.
+          </p>
         </div>
 
         <div class="pt-2 text-[13.5px] text-gray-600">
@@ -1296,10 +1297,7 @@
           productReviews: [],
           registeredUsers: [],
           googleUser: null,
-          savedGoogleAccounts: [
-            { name: 'Bá Hải (Super Admin #1)', email: 'zedbvlienminh@gmail.com', photoURL: '' },
-            { name: 'Super Admin #2 (Proton)', email: 'aisijsvxuxwksobx@proton.me', photoURL: '' }
-          ],
+          savedGoogleAccounts: [],
           member: { name: '', tier: '', email: '', apiKey: '', notes: '' },
           company: {
             about: { title: '', body: '' },
@@ -1328,15 +1326,6 @@
             signal: { ...base.signal, ...(parsed.signal || {}) }
           };
           if (!merged.savedGoogleAccounts) merged.savedGoogleAccounts = [];
-          SUPER_ADMIN_EMAILS.forEach(function (adminEmail, idx) {
-            if (!merged.savedGoogleAccounts.some(function (a) { return String(a.email || '').toLowerCase() === adminEmail; })) {
-              merged.savedGoogleAccounts.unshift({
-                name: idx === 0 ? 'Bá Hải (Super Admin #1)' : 'Super Admin #2 (Proton)',
-                email: adminEmail,
-                photoURL: ''
-              });
-            }
-          });
           return merged;
         } catch (err) {
           return createDefaultState();
@@ -1372,7 +1361,8 @@
           btnLoginSubmit: 'Đăng nhập',
           btnDirectGoogle: 'Đăng nhập bằng Google',
           forgotPassLink: 'Quên mật khẩu?',
-          chooseGoogleAccLabel: 'Chọn tài khoản Google của bạn:',
+          googleOAuthRequiredTitle: 'Yêu cầu xác thực Google OAuth chính thức trên thiết bị',
+          googleOAuthRequiredDesc: 'Hệ thống không cho phép nhập tay Gmail để tránh giả mạo. Vui lòng mở mục "Cấu hình Google OAuth chính thức (Firebase)" bên dưới và dán firebaseConfig để bật cửa sổ xác nhận tài khoản Google thật trên máy.',
           noAccountPrompt: 'Nếu bạn chưa có tài khoản, vui lòng nhấn',
           clickHereWord: 'tại đây',
           toRegisterWord: 'để đăng ký.',
@@ -1525,7 +1515,8 @@
           btnLoginSubmit: 'Login',
           btnDirectGoogle: 'Sign in with Google',
           forgotPassLink: 'Forgot password?',
-          chooseGoogleAccLabel: 'Choose your Google account:',
+          googleOAuthRequiredTitle: 'Official Device Google OAuth Verification Required',
+          googleOAuthRequiredDesc: 'Manual Gmail typing is disabled for security. Please expand "Official Google OAuth Config (Firebase)" below and paste your firebaseConfig to enable real Google account verification.',
           noAccountPrompt: "If you don't have an account yet please click",
           clickHereWord: 'here',
           toRegisterWord: 'to register.',
@@ -1836,10 +1827,14 @@
             provider.setCustomParameters({ prompt: 'select_account' });
             const result = await signInWithPopup(auth, provider);
             const u = result.user;
+            if (!u || !u.email) {
+              showToast(currentLang === 'vi' ? 'Không xác thực được địa chỉ Google trên thiết bị.' : 'Could not verify Google address.');
+              return;
+            }
             applyGoogleUserProfile({
               uid: u.uid,
               name: u.displayName || u.email.split('@')[0],
-              email: u.email || '',
+              email: u.email.toLowerCase(),
               photoURL: u.photoURL || buildInitialsAvatarUrl(u.displayName || u.email),
               provider: 'firebase-google'
             }, true);
@@ -1847,13 +1842,17 @@
             closeAllDropdowns();
             return;
           } catch (err) {
-            showToast((currentLang === 'vi' ? 'Lỗi Google OAuth: ' : 'Google OAuth error: ') + (err.message || 'Popup closed'));
+            showToast((currentLang === 'vi' ? 'Xác thực Google chưa hoàn tất: ' : 'Google verification incomplete: ') + (err.message || 'Popup closed'));
             return;
           }
         }
-        renderOneClickGoogleAccounts();
         const chooser = document.getElementById('direct-google-chooser-box');
         if (chooser) chooser.classList.remove('hidden');
+        const detailsEl = chooser ? chooser.parentElement.parentElement.querySelector('details') : null;
+        if (detailsEl) detailsEl.open = true;
+        showToast(currentLang === 'vi'
+          ? 'Vui lòng dán cấu hình Firebase để xác nhận đúng tài khoản Google trên máy.'
+          : 'Please paste Firebase config to verify your Google account on this device.');
       }
 
       function switchAuthModalView(viewName) {
@@ -1867,7 +1866,6 @@
         const savedCfg = getSavedFirebaseConfig();
         const ta = document.getElementById('firebase-config-textarea');
         if (ta && savedCfg) ta.value = JSON.stringify(savedCfg, null, 2);
-        renderOneClickGoogleAccounts();
         switchAuthModalView(defaultView || 'login');
         openModal('google-auth-modal');
       }
@@ -2395,22 +2393,6 @@
         appState.googleUser = userObj;
         const role = getUserRole();
         if (userObj) {
-          if (!appState.savedGoogleAccounts) appState.savedGoogleAccounts = [];
-          const cleanMail = String(userObj.email || '').trim().toLowerCase();
-          const existingAcc = appState.savedGoogleAccounts.find(function (a) {
-            return String(a.email || '').trim().toLowerCase() === cleanMail;
-          });
-          if (existingAcc) {
-            existingAcc.name = userObj.name || existingAcc.name;
-            if (userObj.photoURL) existingAcc.photoURL = userObj.photoURL;
-          } else if (cleanMail) {
-            appState.savedGoogleAccounts.unshift({
-              name: userObj.name || cleanMail.split('@')[0],
-              email: cleanMail,
-              photoURL: userObj.photoURL || ''
-            });
-          }
-
           if (!appState.member.name) appState.member.name = userObj.name;
           if (!appState.member.email) appState.member.email = userObj.email;
           if (role === 'owner') {
@@ -2450,29 +2432,6 @@
               : 'Signed in: ' + userObj.name + ' (' + userObj.email + ')');
           }
         }
-      }
-
-      function renderOneClickGoogleAccounts() {
-        const listEl = document.getElementById('one-click-google-accounts-list');
-        if (!listEl) return;
-        const accounts = appState.savedGoogleAccounts || [];
-        listEl.innerHTML = accounts.map(function (acc, idx) {
-          const avatar = acc.photoURL || buildInitialsAvatarUrl(acc.name);
-          const isOwnerAcc = isSuperAdminEmail(acc.email);
-          return '<button type="button" data-oneclick-google-idx="' + idx + '" class="w-full flex items-center justify-between gap-2.5 px-3 py-2.5 bg-white hover:bg-blue-50/70 text-left transition cursor-pointer">' +
-            '<div class="flex items-center gap-2.5 min-w-0">' +
-              '<img src="' + escapeHtml(avatar) + '" alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-gray-200 shrink-0" />' +
-              '<div class="min-w-0">' +
-                '<div class="font-bold text-gray-900 truncate flex items-center gap-1.5">' +
-                  '<span>' + escapeHtml(acc.name) + '</span>' +
-                  (isOwnerAcc ? '<span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 text-[9.5px] font-bold">SUPER ADMIN</span>' : '') +
-                '</div>' +
-                '<div class="text-[11px] text-gray-500 truncate">' + escapeHtml(acc.email) + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<span class="text-[11px] font-semibold text-[#0066cc] shrink-0"><i class="fa-solid fa-arrow-right-to-bracket"></i></span>' +
-          '</button>';
-        }).join('');
       }
 
       async function triggerGoogleSignOut() {
@@ -2830,24 +2789,6 @@
           this.reset();
           switchAuthModalView('login');
           showToast(currentLang === 'vi' ? 'Đã đặt lại mật khẩu thành công! Vui lòng đăng nhập.' : 'Password reset! Please login.');
-        });
-
-        document.getElementById('form-direct-google-email')?.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const email = document.getElementById('direct-google-email-input').value.trim().toLowerCase();
-          if (!email) return;
-          const name = email.split('@')[0];
-          applyGoogleUserProfile({
-            uid: 'acc-' + Date.now(),
-            name: name,
-            email: email,
-            photoURL: buildInitialsAvatarUrl(name),
-            provider: 'google-direct'
-          }, true);
-          this.reset();
-          document.getElementById('direct-google-chooser-box')?.classList.add('hidden');
-          closeModal('google-auth-modal');
-          closeAllDropdowns();
         });
 
         document.getElementById('btn-save-firebase-and-login')?.addEventListener('click', function () {
@@ -3350,24 +3291,6 @@
           if (!e.target.closest('#company-dropdown-btn') && !e.target.closest('#company-menu') &&
               !e.target.closest('#user-dropdown-btn') && !e.target.closest('#user-menu')) {
             closeAllDropdowns();
-          }
-
-          const oneClickAccBtn = e.target.closest('[data-oneclick-google-idx]');
-          if (oneClickAccBtn) {
-            const idx = Number(oneClickAccBtn.getAttribute('data-oneclick-google-idx'));
-            const acc = (appState.savedGoogleAccounts || [])[idx];
-            if (acc) {
-              applyGoogleUserProfile({
-                uid: 'acc-' + acc.email,
-                name: acc.name,
-                email: acc.email,
-                photoURL: acc.photoURL || buildInitialsAvatarUrl(acc.name),
-                provider: 'email-1click'
-              }, true);
-              closeModal('google-auth-modal');
-              closeAllDropdowns();
-            }
-            return;
           }
 
           const delOrderBtn = e.target.closest('[data-delete-order]');
